@@ -34,7 +34,8 @@ Potom otvor http://localhost:5173
 | 🌑 Tiene | `tiene/` | Ktorá silueta patrí k obrázku |
 | 🔢 Koľko je? | `pocitaj/` | Počítanie a porovnávanie množstva |
 | ⚖️ Váha | `vaha/` | Čo je ťažšie, jednoduché obrázkové rovnice |
-| 🤔 Hádanky | `hadanky/` | 58 slovenských hádaniek v 3 vekových úrovniach |
+| 🤔 Hádanky | `hadanky/` | 58 hádaniek v 3 vekových úrovniach, v každom jazyku |
+| 🔤 Angličtina pre najmenších | `anglictina/` | Anglické slovo nahlas (syntéza reči), dieťa vyberie obrázok; 7 tém, 4 úrovne |
 
 ### Kreatívne
 
@@ -49,8 +50,9 @@ Potom otvor http://localhost:5173
 ```
 index.html          menu hier
 shared/
+  i18n.js           lokalizácia SK/CZ/EN, prepínač jazyka
   quiz.js           kostra kvízových hier (obtiažnosť, skóre, možnosti)
-  names.js          slovenské názvy emoji (popisky pod obrázkami)
+  names.js          názvy emoji v troch jazykoch (popisky pod obrázkami)
   maze-gen.js       generátor bludísk (Growing Tree, braiding, BFS)
   sprites.js        SVG kresby postavičky a smaragdu
   common.css        spoločný vzhľad
@@ -62,20 +64,30 @@ shared/
 
 Každá hra si pamätá zvolenú obtiažnosť v `localStorage`.
 
+## Jazyky
+
+Hry sú v slovenčine, češtine a angličtine. Prepínač je vpravo hore na každej
+stránke; voľba sa ukladá do `localStorage` (`lang`). Bez voľby sa jazyk odvodí
+z prehliadača (cs → čeština, en → angličtina, inak slovenčina).
+
+Preklady sú priamo v dátach hier ako objekty `{ sk, cs, en }`; funkcia `t()`
+zo `shared/i18n.js` vyberie správny jazyk. Názvy emoji (popisky pod obrázkami)
+sú v `shared/names.js`.
+
 ## Pridanie novej kvízovej hry
 
-Stačí `index.html` (načíta `shared/names.js` a `shared/quiz.js`) a `game.js`:
+Stačí `index.html` (načíta `shared/i18n.js`, `shared/names.js` a `shared/quiz.js`) a `game.js`:
 
 ```js
 Quiz.mount({
-  title: "🎯 Názov hry",
+  title: { sk: "🎯 Názov hry", cs: "🎯 Název hry", en: "🎯 Game name" },
   key: "mojahra",       // kľúč pre localStorage
   levels: 3,
-  footer: "Nápoveda pre hráča. ·",
+  footer: { sk: "Nápoveda pre hráča. ·", cs: "Nápověda pro hráče. ·", en: "Hint for the player. ·" },
   onRound(level) {
-    Quiz.prompt("Otázka?");
+    Quiz.prompt({ sk: "Otázka?", cs: "Otázka?", en: "Question?" });
     Quiz.options([
-      { html: "🍎", correct: true, why: "Vysvetlenie." },
+      { html: "🍎", correct: true, why: { sk: "Vysvetlenie.", cs: "Vysvětlení.", en: "Explanation." } },
       { html: "🍌", correct: false },
     ]);
     return "kluc-kola";  // aby sa to isté kolo neopakovalo hneď za sebou

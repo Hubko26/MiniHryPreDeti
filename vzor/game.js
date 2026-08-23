@@ -1,5 +1,12 @@
 // Doplň vzor – sekvencia sa opakuje, dieťa vyberie ďalší prvok.
 
+const TXT = {
+  title: { sk: "Doplň vzor", cs: "Doplň vzor", en: "Complete the pattern" },
+  h1: { sk: "🔁 Doplň vzor", cs: "🔁 Doplň vzor", en: "🔁 Complete the pattern" },
+  question: { sk: "Čo nasleduje?", cs: "Co následuje?", en: "What comes next?" },
+  lookAtRepeat: { sk: "Pozri, čo sa opakuje.", cs: "Podívej se, co se opakuje.", en: "Look at what repeats." },
+};
+
 const SYMBOL_SETS = [
   ["🔴", "🔵", "🟡", "🟢", "🟣"],
   ["🍎", "🍌", "🍇", "🍓", "🥝"],
@@ -49,11 +56,12 @@ function newRound() {
 
   seqEl.innerHTML = "";
   shown.forEach((s, i) => {
-    const t = document.createElement("div");
-    t.className = "tile" + (i === qIndex ? " q" : "");
-    t.innerHTML = i === qIndex ? "?" : withLabel(s, "lbl sm");
-    if (i === qIndex) t.id = "qTile";
-    seqEl.appendChild(t);
+    // pozor: premenná sa nesmie volať `t` – tak sa volá globálna prekladacia funkcia
+    const tile = document.createElement("div");
+    tile.className = "tile" + (i === qIndex ? " q" : "");
+    tile.innerHTML = i === qIndex ? "?" : withLabel(s, "lbl sm");
+    if (i === qIndex) tile.id = "qTile";
+    seqEl.appendChild(tile);
   });
 
   // možnosti: správna + 2 iné (z použitých symbolov, prípadne doplnené z abecedy)
@@ -82,13 +90,13 @@ function answer(el, sym) {
     q.innerHTML = withLabel(sym, "lbl sm");
     q.classList.add("filled");
     if (tries === 0) { score++; scoreEl.textContent = score; }
-    hintEl.textContent = "✅ Správne!";
+    hintEl.textContent = T("correct");
     setTimeout(newRound, 1300);
   } else {
     tries++;
     el.classList.add("wrong", "shake");
     setTimeout(() => el.classList.remove("wrong", "shake"), 500);
-    hintEl.textContent = "Skús ešte raz. Pozri, čo sa opakuje.";
+    hintEl.textContent = T("tryAgain") + " " + t(TXT.lookAtRepeat);
   }
 }
 
@@ -101,6 +109,13 @@ levelBtns.forEach(b => b.addEventListener("click", () => {
   syncLevelUI();
   newRound();
 }));
+
+// Statické texty stránky podľa zvoleného jazyka.
+document.title = t(TXT.title);
+document.getElementById("title").textContent = t(TXT.h1);
+document.getElementById("difflabel").textContent = T("difficulty");
+document.getElementById("question").textContent = t(TXT.question);
+document.getElementById("backlink").textContent = T("backToGames");
 
 syncLevelUI();
 newRound();

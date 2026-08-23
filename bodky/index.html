@@ -33,21 +33,21 @@
 </head>
 <body>
   <header>
-    <h1>🔢 Spoj bodky</h1>
+    <h1 id="title"></h1>
     <div class="controls">
-      <span>Obtiažnosť:</span>
+      <span id="lblDifficulty"></span>
       <div class="levels" id="levels">
         <button data-level="1">1</button>
         <button data-level="2">2</button>
         <button data-level="3">3</button>
       </div>
-      <button id="newGame">Nový obrázok</button>
-      <button id="print">🖨 Tlač</button>
+      <button id="newGame"></button>
+      <button id="print"></button>
     </div>
   </header>
 
   <main>
-    <div class="status" id="status">Ťukni na bodku číslo 1.</div>
+    <div class="status" id="status"></div>
     <div id="wrap">
       <svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
         <path id="lines" d=""></path>
@@ -56,14 +56,15 @@
       <div id="win" class="overlay hidden">
         <div class="win-box">
           <div class="big" id="winIco">🎉</div>
-          <div id="winTxt">Je to …!</div>
-          <button id="winNext" class="primary">Ďalší obrázok</button>
+          <div id="winTxt"></div>
+          <button id="winNext" class="primary"></button>
         </div>
       </div>
     </div>
   </main>
 
-  <footer>Spájaj bodky po poradí čísel. · <a href="../">← Hry</a></footer>
+  <footer><span id="footTxt"></span> · <a href="../" id="backLink"></a></footer>
+  <script src="../shared/i18n.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

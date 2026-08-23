@@ -16,9 +16,9 @@ const Quiz = (() => {
     const lv = [...Array(c.levels).keys()].map(i => `<button data-level="${i + 1}">${i + 1}</button>`).join("");
     document.body.innerHTML = `
       <header>
-        <h1>${c.title}</h1>
+        <h1>${t(c.title)}</h1>
         <div class="controls">
-          <span>Obtiažnosť:</span>
+          <span>${T("difficulty")}</span>
           <div class="levels" id="levels">${lv}</div>
           <div class="score">⭐ <span id="score">0</span></div>
         </div>
@@ -29,7 +29,7 @@ const Quiz = (() => {
         <div class="options" id="options"></div>
         <div class="hint" id="hint"></div>
       </main>
-      <footer>${c.footer || ""} <a href="../">← Hry</a></footer>`;
+      <footer>${t(c.footer) || ""} <a href="../">${T("backToGames")}</a></footer>`;
     promptEl = document.getElementById("prompt");
     areaEl = document.getElementById("area");
     optionsEl = document.getElementById("options");
@@ -43,6 +43,7 @@ const Quiz = (() => {
       sync(); b.blur(); next();
     }));
     sync();
+    I18N.attach();
     next();
   }
 
@@ -58,7 +59,7 @@ const Quiz = (() => {
     }
   }
 
-  function prompt(html) { promptEl.innerHTML = html; }
+  function prompt(html) { promptEl.innerHTML = t(html); }
   function hint(text) { hintEl.textContent = text; }
   function area(html) { areaEl.innerHTML = html; return areaEl; }
 
@@ -83,14 +84,14 @@ const Quiz = (() => {
       el.classList.add("right", "bounce");
       [...el.parentElement.children].forEach(c => { if (c !== el) c.classList.add("dim"); });
       if (tries === 0) { score++; scoreEl.textContent = score; }
-      hint("✅ Správne!" + (why ? " " + why : ""));
+      hint(T("correct") + (why ? " " + t(why) : ""));
       if (onCorrect) onCorrect();
       setTimeout(next, why ? 2000 : 1300);
     } else {
       tries++;
       el.classList.add("wrong", "shake");
       setTimeout(() => el.classList.remove("wrong", "shake"), 500);
-      hint("Skús ešte raz.");
+      hint(T("tryAgain"));
     }
   }
 
@@ -99,13 +100,13 @@ const Quiz = (() => {
     if (answered) return;
     answered = true;
     if (tries === 0) { score++; scoreEl.textContent = score; }
-    hint("✅ Správne!" + (why ? " " + why : ""));
+    hint(T("correct") + (why ? " " + t(why) : ""));
     setTimeout(next, why ? 2000 : 1300);
   }
   function markWrong(el, msg) {
     tries++;
     if (el) { el.classList.add("wrong", "shake"); setTimeout(() => el.classList.remove("wrong", "shake"), 500); }
-    hint(msg || "Skús ešte raz.");
+    hint(t(msg) || T("tryAgain"));
   }
 
   // Zoraďovanie: ťukaj na položky v správnom poradí, plnia sa sloty zľava.

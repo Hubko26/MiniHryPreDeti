@@ -31,35 +31,36 @@
 </head>
 <body>
   <header>
-    <h1>🧩 Obrázkové sudoku</h1>
+    <h1 id="title"></h1>
     <div class="controls">
-      <span>Obtiažnosť:</span>
+      <span id="lblDifficulty"></span>
       <div class="levels" id="levels">
         <button data-level="1">1</button>
         <button data-level="2">2</button>
         <button data-level="3">3</button>
         <button data-level="4">4</button>
       </div>
-      <button id="newGame">Nové</button>
+      <button id="newGame"></button>
     </div>
   </header>
 
   <main>
-    <div class="hintTxt">V každom riadku, stĺpci a rámčeku musí byť každý obrázok len raz.</div>
+    <div class="hintTxt" id="hint"></div>
     <div id="boardWrap">
       <div class="board" id="board"></div>
       <div id="win" class="overlay hidden">
         <div class="win-box">
-          <div class="big">🎉 Výborne!</div>
-          <div>Sudoku vyriešené!</div>
-          <button id="winNext" class="primary">Ďalšie</button>
+          <div class="big" id="winBig"></div>
+          <div id="winMsg"></div>
+          <button id="winNext" class="primary"></button>
         </div>
       </div>
     </div>
     <div class="palette" id="palette"></div>
   </main>
 
-  <footer>Vyber obrázok dole, potom ťukni do políčka. · <a href="../">← Hry</a></footer>
+  <footer><span id="footTxt"></span> · <a href="../" id="backLink"></a></footer>
+  <script src="../shared/i18n.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

@@ -32,9 +32,9 @@
 </head>
 <body>
   <header>
-    <h1>🎨 Pixel maľovanka</h1>
+    <h1 id="title">🎨 Pixel maľovanka</h1>
     <div class="controls">
-      <span>Obtiažnosť:</span>
+      <span id="lblLevel">Obtiažnosť:</span>
       <div class="levels" id="levels">
         <button data-level="1">1</button>
         <button data-level="2">2</button>
@@ -59,7 +59,8 @@
     <div class="palette" id="palette"></div>
   </main>
 
-  <footer>Vyber farbu s číslom a vyfarbi políčka s rovnakým číslom. · <a href="../">← Hry</a></footer>
+  <footer><span id="footTxt">Vyber farbu s číslom a vyfarbi políčka s rovnakým číslom.</span> · <a href="../" id="backLink">← Hry</a></footer>
+  <script src="../shared/i18n.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

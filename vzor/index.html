@@ -39,9 +39,9 @@
 </head>
 <body>
   <header>
-    <h1>🔁 Doplň vzor</h1>
+    <h1 id="title">🔁 Doplň vzor</h1>
     <div class="controls">
-      <span>Obtiažnosť:</span>
+      <span id="difflabel">Obtiažnosť:</span>
       <div class="levels" id="levels">
         <button data-level="1">1</button>
         <button data-level="2">2</button>
@@ -53,13 +53,14 @@
   </header>
 
   <main>
-    <div class="question">Čo nasleduje?</div>
+    <div class="question" id="question"></div>
     <div class="seq" id="seq"></div>
     <div class="options" id="options"></div>
     <div class="hint" id="hint"></div>
   </main>
 
-  <footer><a href="../">← Hry</a></footer>
+  <footer><a href="../" id="backlink"></a></footer>
+  <script src="../shared/i18n.js"></script>
   <script src="../shared/names.js"></script>
   <script src="game.js"></script>
 </body>

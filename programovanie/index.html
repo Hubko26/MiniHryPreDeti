@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Naprogramuj Sonica</title>
+  <title>Naprogramuj ježka</title>
   <link rel="stylesheet" href="../shared/common.css">
   <style>
     main { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 18px; }
@@ -38,9 +38,9 @@
 </head>
 <body>
   <header>
-    <h1>🤖 Naprogramuj Sonica</h1>
+    <h1 id="title">🤖 Naprogramuj ježka</h1>
     <div class="controls">
-      <span>Obtiažnosť:</span>
+      <span id="diffLabel">Obtiažnosť:</span>
       <div class="levels" id="levels">
         <button data-level="1">1</button>
         <button data-level="2">2</button>
@@ -57,9 +57,9 @@
       <svg id="maze" xmlns="http://www.w3.org/2000/svg"></svg>
       <div id="win" class="overlay hidden">
         <div class="win-box">
-          <div class="big">💎 Výborne!</div>
-          <div>Program fungoval!</div>
-          <div class="stats">Príkazov: <span id="cmdCount">0</span></div>
+          <div class="big" id="winTitle">💎 Výborne!</div>
+          <div id="winMsg">Program fungoval!</div>
+          <div class="stats"><span id="cmdLabel">Príkazov:</span> <span id="cmdCount">0</span></div>
           <button id="winNext" class="primary">Ďalšia mapa</button>
         </div>
       </div>
@@ -84,7 +84,8 @@
     </div>
   </main>
 
-  <footer><a href="../">← Hry</a></footer>
+  <footer><a href="../" id="backLink">← Hry</a></footer>
+  <script src="../shared/i18n.js"></script>
   <script src="../shared/maze-gen.js"></script>
   <script src="../shared/sprites.js"></script>
   <script src="game.js"></script>

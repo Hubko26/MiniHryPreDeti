@@ -10,22 +10,27 @@ const CFG = {
 let roundId = 0; // starý časovač nesmie zasiahnuť nové kolo
 
 Quiz.mount({
-  title: "👀 Čo sa zmenilo?",
+  title: { sk: "👀 Čo sa zmenilo?", cs: "👀 Co se změnilo?", en: "👀 What changed?" },
   key: "zmena",
   levels: 4,
-  footer: "Dobre si pozri rad, potom sa zakryje. ·",
+  footer: {
+    sk: "Dobre si pozri rad, potom sa zakryje. ·",
+    cs: "Dobře si prohlédni řadu, potom se zakryje. ·",
+    en: "Look at the row carefully, then it gets covered. ·",
+  },
   onRound(level) {
     const { n, mode, show } = CFG[level];
     const myRound = ++roundId;
     const items = Quiz.sample(POOL, n);
     const idx = Math.floor(Math.random() * n);
     const newItem = Quiz.pick(POOL.filter(x => !items.includes(x)));
-    Quiz.prompt("Zapamätaj si rad…");
+    Quiz.prompt({ sk: "Zapamätaj si rad…", cs: "Zapamatuj si řadu…", en: "Remember the row…" });
     const area = Quiz.area(`<div class="row-emoji" id="row">${items.map(i => `<div class="it">${withLabel(i)}</div>`).join("")}</div>`);
     const row = area.querySelector("#row");
-    let t = Math.ceil(show / 1000);
-    Quiz.hint(`Zakryje sa o ${t}…`);
-    const iv = setInterval(() => { t--; if (t > 0) Quiz.hint(`Zakryje sa o ${t}…`); }, 1000);
+    const countdown = n => t({ sk: `Zakryje sa o ${n}…`, cs: `Zakryje se za ${n}…`, en: `Hiding in ${n}…` });
+    let secs = Math.ceil(show / 1000);
+    Quiz.hint(countdown(secs));
+    const iv = setInterval(() => { secs--; if (secs > 0) Quiz.hint(countdown(secs)); }, 1000);
 
     setTimeout(() => {
       clearInterval(iv);
@@ -43,15 +48,26 @@ Quiz.mount({
             c.addEventListener("pointerdown", e => {
               e.preventDefault();
               if (Quiz.answered) return;
-              if (i === idx) { c.classList.add("bounce"); c.style.background = "#b9f2c4"; Quiz.markCorrect(`Predtým tam bolo ${items[idx]}.`); }
+              if (i === idx) {
+                c.classList.add("bounce"); c.style.background = "#b9f2c4";
+                Quiz.markCorrect({
+                  sk: `Predtým tam bolo ${items[idx]}.`,
+                  cs: `Předtím tam bylo ${items[idx]}.`,
+                  en: `Before there was ${items[idx]}.`,
+                });
+              }
               else Quiz.markWrong(c);
             });
           });
-          Quiz.prompt("Ktorý obrázok sa zmenil? Ťukni naň.");
+          Quiz.prompt({
+            sk: "Ktorý obrázok sa zmenil? Ťukni naň.",
+            cs: "Který obrázek se změnil? Klepni na něj.",
+            en: "Which picture changed? Tap it.",
+          });
         } else {
           const remaining = items.filter((_, i) => i !== idx);
           row.innerHTML = remaining.map(i => `<div class="it">${withLabel(i)}</div>`).join("");
-          Quiz.prompt("Ktorý obrázok zmizol?");
+          Quiz.prompt({ sk: "Ktorý obrázok zmizol?", cs: "Který obrázek zmizel?", en: "Which picture disappeared?" });
           const distract = Quiz.sample(POOL.filter(x => !items.includes(x)), 2);
           Quiz.options(Quiz.shuffle([
             { html: items[idx], correct: true },

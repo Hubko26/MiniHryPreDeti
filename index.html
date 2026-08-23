@@ -13,8 +13,10 @@
       color: #123;
     }
     .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; }
-    a.back { color: #456; text-decoration: none; font-size: 14px; }
-    h1 { font-size: 2rem; margin: 10px 0 6px; }
+    header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    header h1 { margin: 0; }
+    a.back { color: #456; text-decoration: none; font-size: 14px; display: inline-block; margin-bottom: 8px; }
+    h1 { font-size: 2rem; }
     h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; color: #456; margin: 22px 0 10px; }
     .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
     .game {
@@ -28,123 +30,127 @@
     .game .ico { font-size: 3rem; }
     .game .t { font-size: 1.15rem; font-weight: 600; text-align: center; }
     .game .d { font-size: .85rem; color: #567; text-align: center; }
+    /* prepínač jazyka */
+    .langsw { display: flex; gap: 4px; margin-left: auto; }
+    .langsw button {
+      font-size: .85rem; font-weight: 700; padding: 5px 9px; border: 0; border-radius: 8px;
+      background: rgba(255,255,255,.75); color: #456; box-shadow: 0 2px 0 #9bc; min-width: 38px; cursor: pointer;
+      font-family: inherit;
+    }
+    .langsw button.active { background: #2f7cff; color: #fff; box-shadow: 0 2px 0 #1a4fb0; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <a class="back" href="/" id="back" hidden>← Rozcestník</a>
-    <h1>🎮 Hry pre deti</h1>
-
-    <h2>Logické</h2>
-    <div class="games">
-      <a class="game" href="bludisko/">
-        <span class="ico">🌀</span>
-        <span class="t">Bludisko</span>
-        <span class="d">Sonic hľadá zelený smaragd</span>
-      </a>
-      <a class="game" href="programovanie/">
-        <span class="ico">🤖</span>
-        <span class="t">Naprogramuj Sonica</span>
-        <span class="d">Naskladaj šípky, Sonic ich vykoná</span>
-      </a>
-      <a class="game" href="nepatri/">
-        <span class="ico">🔍</span>
-        <span class="t">Čo nepatrí?</span>
-        <span class="d">Nájdi obrázok, ktorý je iný</span>
-      </a>
-      <a class="game" href="vzor/">
-        <span class="ico">🔁</span>
-        <span class="t">Doplň vzor</span>
-        <span class="d">Čo nasleduje v rade?</span>
-      </a>
-      <a class="game" href="sudoku/">
-        <span class="ico">🧩</span>
-        <span class="t">Obrázkové sudoku</span>
-        <span class="d">4×4 a 6×6 s obrázkami</span>
-      </a>
-      <a class="game" href="pary/">
-        <span class="ico">🔗</span>
-        <span class="t">Čo patrí k sebe?</span>
-        <span class="d">Kľúč → dvere, včela → med</span>
-      </a>
-      <a class="game" href="matica/">
-        <span class="ico">🔲</span>
-        <span class="t">Doplň mriežku</span>
-        <span class="d">Riadok = tvar, stĺpec = farba</span>
-      </a>
-      <a class="game" href="zorad/">
-        <span class="ico">📏</span>
-        <span class="t">Zoraď</span>
-        <span class="d">Od najmenšieho, ako rastie…</span>
-      </a>
-      <a class="game" href="pribeh/">
-        <span class="ico">⏳</span>
-        <span class="t">Čo bolo prvé?</span>
-        <span class="d">Zoraď príbeh podľa času</span>
-      </a>
-      <a class="game" href="kose/">
-        <span class="ico">🧺</span>
-        <span class="t">Rozdeľ do skupín</span>
-        <span class="d">Dva košíky, kam čo patrí</span>
-      </a>
-      <a class="game" href="rozdiel/">
-        <span class="ico">🔎</span>
-        <span class="t">Nájdi rozdiel</span>
-        <span class="d">Jeden obrázok v mriežke je iný</span>
-      </a>
-      <a class="game" href="zmena/">
-        <span class="ico">👀</span>
-        <span class="t">Čo sa zmenilo?</span>
-        <span class="d">Zapamätaj si rad, niečo sa vymení</span>
-      </a>
-      <a class="game" href="tiene/">
-        <span class="ico">🌑</span>
-        <span class="t">Tiene</span>
-        <span class="d">Ktorý tieň patrí k obrázku?</span>
-      </a>
-      <a class="game" href="pocitaj/">
-        <span class="ico">🔢</span>
-        <span class="t">Koľko je?</span>
-        <span class="d">Spočítaj, porovnaj</span>
-      </a>
-      <a class="game" href="hadanky/">
-        <span class="ico">🤔</span>
-        <span class="t">Hádanky</span>
-        <span class="d">Podľa veku: 3–4, 5–6, 7+ rokov</span>
-      </a>
-      <a class="game" href="vaha/">
-        <span class="ico">⚖️</span>
-        <span class="t">Váha</span>
-        <span class="d">Čo je ťažšie? Obrázkové rovnice</span>
-      </a>
-    </div>
-
-    <h2>Kreatívne</h2>
-    <div class="games">
-      <a class="game" href="bodky/">
-        <span class="ico">🔢</span>
-        <span class="t">Spoj bodky</span>
-        <span class="d">Čísla po poradí, vznikne obrázok</span>
-      </a>
-      <a class="game" href="pixel/">
-        <span class="ico">🎨</span>
-        <span class="t">Pixel maľovanka</span>
-        <span class="d">Vyfarbi políčka podľa čísel</span>
-      </a>
-      <a class="game" href="tangram/">
-        <span class="ico">🔷</span>
-        <span class="t">Tangram</span>
-        <span class="d">Poskladaj obrázok zo 7 dielikov</span>
-      </a>
-    </div>
+    <header><h1 id="title">🎮 Hry pre deti</h1></header>
+    <h2 id="hLogic">Logické</h2>
+    <div class="games" id="logic"></div>
+    <h2 id="hCreative">Kreatívne</h2>
+    <div class="games" id="creative"></div>
   </div>
+
+  <script src="shared/i18n.js"></script>
   <script>
+    const GAMES = {
+      logic: [
+        { href: "bludisko/", ico: "🌀",
+          t: { sk: "Bludisko", cs: "Bludiště", en: "Maze" },
+          d: { sk: "Ježko hľadá zelený smaragd", cs: "Ježek hledá zelený smaragd", en: "Guide the hedgehog to the emerald" } },
+        { href: "programovanie/", ico: "🤖",
+          t: { sk: "Naprogramuj ježka", cs: "Naprogramuj ježka", en: "Program the hedgehog" },
+          d: { sk: "Naskladaj šípky, ježko ich vykoná", cs: "Naskládej šipky, ježek je provede", en: "Stack up arrows, then watch them run" } },
+        { href: "nepatri/", ico: "🔍",
+          t: { sk: "Čo nepatrí?", cs: "Co sem nepatří?", en: "Odd one out" },
+          d: { sk: "Nájdi obrázok, ktorý je iný", cs: "Najdi obrázek, který je jiný", en: "Find the picture that doesn't fit" } },
+        { href: "vzor/", ico: "🔁",
+          t: { sk: "Doplň vzor", cs: "Doplň vzor", en: "Finish the pattern" },
+          d: { sk: "Čo nasleduje v rade?", cs: "Co následuje v řadě?", en: "What comes next in the row?" } },
+        { href: "sudoku/", ico: "🧩",
+          t: { sk: "Obrázkové sudoku", cs: "Obrázkové sudoku", en: "Picture Sudoku" },
+          d: { sk: "4×4 a 6×6 s obrázkami", cs: "4×4 a 6×6 s obrázky", en: "4×4 and 6×6 with pictures" } },
+        { href: "pary/", ico: "🔗",
+          t: { sk: "Čo patrí k sebe?", cs: "Co patří k sobě?", en: "What goes together?" },
+          d: { sk: "Kľúč → dvere, včela → med", cs: "Klíč → dveře, včela → med", en: "Key → door, bee → honey" } },
+        { href: "matica/", ico: "🔲",
+          t: { sk: "Doplň mriežku", cs: "Doplň mřížku", en: "Complete the grid" },
+          d: { sk: "Riadok = tvar, stĺpec = farba", cs: "Řádek = tvar, sloupec = barva", en: "Row = shape, column = colour" } },
+        { href: "zorad/", ico: "📏",
+          t: { sk: "Zoraď", cs: "Seřaď", en: "Put in order" },
+          d: { sk: "Od najmenšieho, ako rastie…", cs: "Od nejmenšího, jak roste…", en: "By size, by growth…" } },
+        { href: "pribeh/", ico: "⏳",
+          t: { sk: "Čo bolo prvé?", cs: "Co bylo první?", en: "What came first?" },
+          d: { sk: "Zoraď príbeh podľa času", cs: "Seřaď příběh podle času", en: "Put the story in order" } },
+        { href: "kose/", ico: "🧺",
+          t: { sk: "Rozdeľ do skupín", cs: "Rozděl do skupin", en: "Sort into groups" },
+          d: { sk: "Dva košíky, kam čo patrí", cs: "Dva košíky, kam co patří", en: "Two baskets — what goes where" } },
+        { href: "rozdiel/", ico: "🔎",
+          t: { sk: "Nájdi rozdiel", cs: "Najdi rozdíl", en: "Spot the difference" },
+          d: { sk: "Jeden obrázok v mriežke je iný", cs: "Jeden obrázek v mřížce je jiný", en: "One picture in the grid is different" } },
+        { href: "zmena/", ico: "👀",
+          t: { sk: "Čo sa zmenilo?", cs: "Co se změnilo?", en: "What changed?" },
+          d: { sk: "Zapamätaj si rad, niečo sa vymení", cs: "Zapamatuj si řadu, něco se vymění", en: "Memorise the row — something swaps" } },
+        { href: "tiene/", ico: "🌑",
+          t: { sk: "Tiene", cs: "Stíny", en: "Shadows" },
+          d: { sk: "Ktorý tieň patrí k obrázku?", cs: "Který stín patří k obrázku?", en: "Which shadow belongs to it?" } },
+        { href: "pocitaj/", ico: "🔢",
+          t: { sk: "Koľko je?", cs: "Kolik je?", en: "How many?" },
+          d: { sk: "Spočítaj, porovnaj", cs: "Spočítej, porovnej", en: "Count and compare" } },
+        { href: "vaha/", ico: "⚖️",
+          t: { sk: "Váha", cs: "Váha", en: "Balance scale" },
+          d: { sk: "Čo je ťažšie? Obrázkové rovnice", cs: "Co je těžší? Obrázkové rovnice", en: "What's heavier? Picture equations" } },
+        { href: "anglictina/", ico: "🔤",
+          t: { sk: "Angličtina pre najmenších", cs: "Angličtina pro nejmenší", en: "First English words" },
+          d: { sk: "Počúvaj slovo, vyber obrázok", cs: "Poslouchej slovo, vyber obrázek", en: "Hear the word, pick the picture" } },
+        { href: "hadanky/", ico: "🤔",
+          t: { sk: "Hádanky", cs: "Hádanky", en: "Riddles" },
+          d: { sk: "Podľa veku: 3–4, 5–6, 7+ rokov", cs: "Podle věku: 3–4, 5–6, 7+ let", en: "By age: 3–4, 5–6, 7+ years" } },
+      ],
+      creative: [
+        { href: "bodky/", ico: "🔢",
+          t: { sk: "Spoj bodky", cs: "Spoj tečky", en: "Connect the dots" },
+          d: { sk: "Čísla po poradí, vznikne obrázok", cs: "Čísla po pořádku, vznikne obrázek", en: "Follow the numbers to reveal a picture" } },
+        { href: "pixel/", ico: "🎨",
+          t: { sk: "Pixel maľovanka", cs: "Pixelové omalovánky", en: "Pixel colouring" },
+          d: { sk: "Vyfarbi políčka podľa čísel", cs: "Vybarvi políčka podle čísel", en: "Colour the squares by number" } },
+        { href: "tangram/", ico: "🔷",
+          t: { sk: "Tangram", cs: "Tangram", en: "Tangram" },
+          d: { sk: "Poskladaj obrázok zo 7 dielikov", cs: "Poskládej obrázek ze 7 dílků", en: "Build a picture from 7 pieces" } },
+      ],
+    };
+
+    const PAGE = {
+      title: { sk: "🎮 Hry pre deti", cs: "🎮 Hry pro děti", en: "🎮 Games for kids" },
+      docTitle: { sk: "Hry pre deti", cs: "Hry pro děti", en: "Games for kids" },
+      logic: { sk: "Logické", cs: "Logické", en: "Logic" },
+      creative: { sk: "Kreatívne", cs: "Kreativní", en: "Creative" },
+    };
+
+    document.title = t(PAGE.docTitle);
+    document.getElementById("title").textContent = t(PAGE.title);
+    document.getElementById("hLogic").textContent = t(PAGE.logic);
+    document.getElementById("hCreative").textContent = t(PAGE.creative);
+    document.getElementById("back").textContent = T("backToHub");
+
+    for (const [section, list] of Object.entries(GAMES)) {
+      const box = document.getElementById(section);
+      for (const g of list) {
+        const a = document.createElement("a");
+        a.className = "game";
+        a.href = g.href;
+        a.innerHTML = `<span class="ico">${g.ico}</span>` +
+          `<span class="t">${t(g.t)}</span><span class="d">${t(g.d)}</span>`;
+        box.appendChild(a);
+      }
+    }
+
     // Odkaz na domáci rozcestník má zmysel len na lokálnom serveri,
     // nie na verejnej stránke (GitHub Pages).
-    if (location.pathname === "/" || location.hostname === "localhost" ||
-        /^\d+\.\d+\.\d+\.\d+$/.test(location.hostname)) {
+    if (location.hostname === "localhost" || /^\d+\.\d+\.\d+\.\d+$/.test(location.hostname)) {
       document.getElementById("back").hidden = false;
     }
+
+    I18N.attach();
   </script>
 </body>
 </html>

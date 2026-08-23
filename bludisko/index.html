@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Bludisko – Sonic hľadá smaragd</title>
+  <title>Bludisko</title>
   <link rel="stylesheet" href="../shared/common.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>🌀 Sonic hľadá zelený smaragd</h1>
+    <h1 id="title">🌀 Ježko hľadá zelený smaragd</h1>
     <div class="controls">
-      <span>Obtiažnosť:</span>
+      <span id="diffLabel">Obtiažnosť:</span>
       <div class="levels" id="levels">
         <button data-level="1">1</button>
         <button data-level="2">2</button>
@@ -28,9 +28,9 @@
       <svg id="maze" xmlns="http://www.w3.org/2000/svg"></svg>
       <div id="win" class="overlay hidden">
         <div class="win-box">
-          <div class="big">💎 Výborne!</div>
-          <div>Sonic našiel smaragd!</div>
-          <div class="stats">Kroky: <span id="steps">0</span></div>
+          <div class="big" id="winTitle">💎 Výborne!</div>
+          <div id="winMsg">Ježko našiel smaragd!</div>
+          <div class="stats"><span id="stepsLabel">Kroky:</span> <span id="steps">0</span></div>
           <button id="winNext" class="primary">Ďalšie bludisko</button>
         </div>
       </div>
@@ -46,8 +46,9 @@
     </div>
   </main>
 
-  <footer>Ovládanie: šípky na klávesnici alebo tlačidlá. · <a href="../">← Hry</a></footer>
+  <footer><span id="footNote">Ovládanie: šípky na klávesnici alebo tlačidlá.</span> · <a href="../" id="backLink">← Hry</a></footer>
 
+  <script src="../shared/i18n.js"></script>
   <script src="../shared/maze-gen.js"></script>
   <script src="../shared/sprites.js"></script>
   <script src="maze.js"></script>

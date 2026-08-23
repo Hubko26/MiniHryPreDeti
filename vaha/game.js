@@ -1,6 +1,14 @@
 // Váha – čo je ťažšie? Neskôr jednoduché obrázkové rovnice.
 const WEIGHTS = [["🐭", 1], ["🐱", 2], ["🐶", 3], ["🐷", 4], ["🐻", 5], ["🐘", 8]];
-const NAMES = { "🐭": "myš", "🐱": "mačka", "🐶": "pes", "🐷": "prasa", "🐻": "medveď", "🐘": "slon" };
+const ANIMALS = {
+  "🐭": { sk: "myš", cs: "myš", en: "mouse" },
+  "🐱": { sk: "mačka", cs: "kočka", en: "cat" },
+  "🐶": { sk: "pes", cs: "pes", en: "dog" },
+  "🐷": { sk: "prasa", cs: "prase", en: "pig" },
+  "🐻": { sk: "medveď", cs: "medvěd", en: "bear" },
+  "🐘": { sk: "slon", cs: "slon", en: "elephant" },
+};
+const animal = e => (ANIMALS[e] ? t(ANIMALS[e]) : e);
 const LEVELS = 3;
 
 function pan(items) {
@@ -13,10 +21,10 @@ function scale(left, right, tilt = 0) {
 }
 
 Quiz.mount({
-  title: "⚖️ Váha",
+  title: { sk: "⚖️ Váha", cs: "⚖️ Váha", en: "⚖️ Balance scale" },
   key: "vaha",
   levels: LEVELS,
-  footer: "Čo je ťažšie? ·",
+  footer: { sk: "Čo je ťažšie? ·", cs: "Co je těžší? ·", en: "Which is heavier? ·" },
   onRound(level) {
     if (level <= 2) {
       // L1: jedno zviera vs jedno. L2: viac menších vs jedno väčšie (súčet)
@@ -32,7 +40,7 @@ Quiz.mount({
         if (wl === wr) { L.push(small[0]); wl += small[1]; }
         if (Math.random() < 0.5) { [L, R] = [R, L]; [wl, wr] = [wr, wl]; }
       }
-      Quiz.prompt("Ktorá strana je ťažšia?");
+      Quiz.prompt({ sk: "Ktorá strana je ťažšia?", cs: "Která strana je těžší?", en: "Which side is heavier?" });
       const area = Quiz.area(scale(L, R));
       const pans = area.querySelectorAll(".pan");
       const sc = area.querySelector(".scale");
@@ -44,8 +52,12 @@ Quiz.mount({
           sc.style.setProperty("--tilt", heavierLeft ? "-12deg" : "12deg");
           p.classList.add("right");
           Quiz.markCorrect(level === 1
-            ? `${NAMES[L[0]] || L[0]} vs ${NAMES[R[0]] || R[0]}.`
-            : `${L.length}× ${L[0]} je ${wl > wr ? "viac" : "menej"} ako ${R.length}× ${R[0]}.`);
+            ? `${animal(L[0])} vs. ${animal(R[0])}.`
+            : {
+                sk: `${L.length}× ${L[0]} je ${wl > wr ? "viac" : "menej"} ako ${R.length}× ${R[0]}.`,
+                cs: `${L.length}× ${L[0]} je ${wl > wr ? "více" : "méně"} než ${R.length}× ${R[0]}.`,
+                en: `${L.length}× ${L[0]} is ${wl > wr ? "heavier" : "lighter"} than ${R.length}× ${R[0]}.`,
+              });
         } else Quiz.markWrong(p);
       }));
       return L.join("") + R.join("");
@@ -56,11 +68,22 @@ Quiz.mount({
     const big = Quiz.pick(["🍉", "🍈", "🎃", "🍍"]);
     const m = 1 + Math.floor(Math.random() * 2);   // koľko veľkých sa pýtame (1–2)
     const answer = k * m;
-    Quiz.prompt(`Koľko ${a} vyváži ${big.repeat(m)}?`);
+    Quiz.prompt({
+      sk: `Koľko ${a} vyváži ${big.repeat(m)}?`,
+      cs: `Kolik ${a} vyváží ${big.repeat(m)}?`,
+      en: `How many ${a} balance ${big.repeat(m)}?`,
+    });
     Quiz.area(scale(Array(k).fill(a), [big]) + `<div class="eq">${a.repeat(k)} = ${big}</div>`);
     const wrong = Quiz.sample([answer - 1, answer + 1, answer + 2, answer - 2].filter(x => x >= 1 && x !== answer), 2);
     Quiz.options(Quiz.shuffle([
-      { html: String(answer), correct: true, cls: "text", why: `${k} ${a} = 1 ${big}, takže ${m} ${big} = ${answer} ${a}.` },
+      {
+        html: String(answer), correct: true, cls: "text",
+        why: {
+          sk: `${k} ${a} = 1 ${big}, takže ${m} ${big} = ${answer} ${a}.`,
+          cs: `${k} ${a} = 1 ${big}, takže ${m} ${big} = ${answer} ${a}.`,
+          en: `${k} ${a} = 1 ${big}, so ${m} ${big} = ${answer} ${a}.`,
+        },
+      },
       ...wrong.map(w => ({ html: String(w), correct: false, cls: "text" })),
     ]));
     return a + k + big + m;

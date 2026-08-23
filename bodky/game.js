@@ -2,17 +2,60 @@
 // Tvary: uzavreté obrysy v súradniciach 0..100.
 
 const SHAPES = [
-  { name: "domček", ico: "🏠", pts: [[20, 95], [20, 50], [5, 50], [50, 10], [95, 50], [80, 50], [80, 95]] },
-  { name: "hviezda", ico: "⭐", pts: star(50, 52, 45, 20, 5) },
-  { name: "srdce", ico: "❤️", pts: heart() },
-  { name: "rybka", ico: "🐟", pts: [[10, 50], [30, 25], [55, 15], [75, 25], [85, 45], [100, 25], [100, 75], [85, 55], [75, 75], [55, 85], [30, 75]] },
-  { name: "loďka", ico: "⛵", pts: [[10, 70], [90, 70], [75, 90], [25, 90], [10, 70], [50, 70], [50, 10], [85, 60], [50, 60]] },
-  { name: "raketa", ico: "🚀", pts: [[50, 5], [65, 25], [70, 60], [85, 80], [65, 75], [60, 90], [40, 90], [35, 75], [15, 80], [30, 60], [35, 25]] },
-  { name: "stromček", ico: "🎄", pts: [[50, 5], [70, 30], [60, 30], [80, 55], [68, 55], [90, 80], [58, 80], [58, 95], [42, 95], [42, 80], [10, 80], [32, 55], [20, 55], [40, 30], [30, 30]] },
-  { name: "šípka", ico: "➡️", pts: [[5, 40], [55, 40], [55, 20], [95, 50], [55, 80], [55, 60], [5, 60]] },
-  { name: "diamant", ico: "💎", pts: [[30, 15], [70, 15], [95, 40], [50, 95], [5, 40]] },
-  { name: "mesiac", ico: "🌙", pts: moon() },
+  { name: { sk: "domček", cs: "domeček", en: "house" }, ico: "🏠", pts: [[20, 95], [20, 50], [5, 50], [50, 10], [95, 50], [80, 50], [80, 95]] },
+  { name: { sk: "hviezda", cs: "hvězda", en: "star" }, ico: "⭐", pts: star(50, 52, 45, 20, 5) },
+  { name: { sk: "srdce", cs: "srdce", en: "heart" }, ico: "❤️", pts: heart() },
+  { name: { sk: "rybka", cs: "rybka", en: "fish" }, ico: "🐟", pts: [[10, 50], [30, 25], [55, 15], [75, 25], [85, 45], [100, 25], [100, 75], [85, 55], [75, 75], [55, 85], [30, 75]] },
+  { name: { sk: "loďka", cs: "loďka", en: "boat" }, ico: "⛵", pts: [[10, 70], [90, 70], [75, 90], [25, 90], [10, 70], [50, 70], [50, 10], [85, 60], [50, 60]] },
+  { name: { sk: "raketa", cs: "raketa", en: "rocket" }, ico: "🚀", pts: [[50, 5], [65, 25], [70, 60], [85, 80], [65, 75], [60, 90], [40, 90], [35, 75], [15, 80], [30, 60], [35, 25]] },
+  { name: { sk: "stromček", cs: "stromeček", en: "tree" }, ico: "🎄", pts: [[50, 5], [70, 30], [60, 30], [80, 55], [68, 55], [90, 80], [58, 80], [58, 95], [42, 95], [42, 80], [10, 80], [32, 55], [20, 55], [40, 30], [30, 30]] },
+  { name: { sk: "šípka", cs: "šipka", en: "arrow" }, ico: "➡️", pts: [[5, 40], [55, 40], [55, 20], [95, 50], [55, 80], [55, 60], [5, 60]] },
+  { name: { sk: "diamant", cs: "diamant", en: "diamond" }, ico: "💎", pts: [[30, 15], [70, 15], [95, 40], [50, 95], [5, 40]] },
+  { name: { sk: "mesiac", cs: "měsíc", en: "moon" }, ico: "🌙", pts: moon() },
 ];
+
+// Texty tejto hry (spoločné reťazce sú v shared/i18n.js cez T()).
+const TXT = {
+  title: { sk: "Spoj bodky", cs: "Spoj tečky", en: "Connect the dots" },
+  h1: { sk: "🔢 Spoj bodky", cs: "🔢 Spoj tečky", en: "🔢 Connect the dots" },
+  foot: {
+    sk: "Spájaj bodky po poradí čísel.",
+    cs: "Spojuj tečky podle pořadí čísel.",
+    en: "Connect the dots in number order.",
+  },
+  // Šablóny s vloženou hodnotou – v každom jazyku vlastný tvar vety.
+  start: {
+    sk: "Ťukni na bodku číslo 1.",
+    cs: "Klepni na tečku číslo 1.",
+    en: "Tap dot number 1.",
+  },
+  wrong: {
+    sk: n => `Nie, hľadaj číslo ${n}.`,
+    cs: n => `Ne, hledej číslo ${n}.`,
+    en: n => `No, look for number ${n}.`,
+  },
+  nextNum: {
+    sk: n => `Super! Teraz číslo ${n}.`,
+    cs: n => `Super! Teď číslo ${n}.`,
+    en: n => `Great! Now number ${n}.`,
+  },
+  itIs: {
+    sk: name => `Je to ${name}!`,
+    cs: name => `Je to ${name}!`,
+    en: name => `It's ${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}!`,
+  },
+};
+
+function applyTexts() {
+  document.title = t(TXT.title);
+  document.getElementById("title").textContent = t(TXT.h1);
+  document.getElementById("lblDifficulty").textContent = T("difficulty");
+  document.getElementById("newGame").textContent = T("newPicture");
+  document.getElementById("print").textContent = T("print");
+  document.getElementById("winNext").textContent = T("nextPicture");
+  document.getElementById("footTxt").textContent = t(TXT.foot);
+  document.getElementById("backLink").textContent = T("backToGames");
+}
 
 function star(cx, cy, R, r, n) {
   const out = [];
@@ -110,7 +153,7 @@ function newGame() {
   next = 0;
   winEl.classList.add("hidden");
   linesEl.setAttribute("d", "");
-  statusEl.textContent = "Ťukni na bodku číslo 1.";
+  statusEl.textContent = t(TXT.start);
   dotsEl.innerHTML = "";
   points.forEach((p, i) => {
     const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
@@ -127,7 +170,7 @@ function tap(i, g) {
   if (i !== next) {
     g.classList.add("wrong");
     setTimeout(() => g.classList.remove("wrong"), 400);
-    statusEl.textContent = `Nie, hľadaj číslo ${next + 1}.`;
+    statusEl.textContent = t(TXT.wrong)(next + 1);
     return;
   }
   g.classList.remove("next");
@@ -135,13 +178,13 @@ function tap(i, g) {
   next++;
   drawLines();
   if (next === points.length) {
-    statusEl.textContent = "Hotovo!";
+    statusEl.textContent = T("done");
     document.getElementById("winIco").textContent = shape.ico;
-    document.getElementById("winTxt").textContent = `Je to ${shape.name}!`;
+    document.getElementById("winTxt").textContent = t(TXT.itIs)(t(shape.name));
     setTimeout(() => winEl.classList.remove("hidden"), 500);
   } else {
     dotsEl.children[next].classList.add("next");
-    statusEl.textContent = `Super! Teraz číslo ${next + 1}.`;
+    statusEl.textContent = t(TXT.nextNum)(next + 1);
   }
 }
 
@@ -166,5 +209,6 @@ document.getElementById("winNext").addEventListener("click", newGame);
 document.getElementById("print").addEventListener("click", () => window.print());
 document.querySelectorAll("button").forEach(b => b.addEventListener("click", () => b.blur()));
 
+applyTexts();
 syncLevelUI();
 newGame();

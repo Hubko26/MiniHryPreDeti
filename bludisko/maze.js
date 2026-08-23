@@ -1,5 +1,47 @@
 // Bludisko – hra. Generátor a kresby sú v ../shared/.
 
+// ---------- Preklady ----------
+const L = {
+  pageTitle: { sk: "Bludisko", cs: "Bludiště", en: "Maze" },
+  title: {
+    sk: "🌀 Ježko hľadá zelený smaragd",
+    cs: "🌀 Ježek hledá zelený smaragd",
+    en: "🌀 The hedgehog hunts the emerald",
+  },
+  newMaze: { sk: "Nové bludisko", cs: "Nové bludiště", en: "New maze" },
+  winMsg: {
+    sk: "Ježko našiel smaragd!",
+    cs: "Ježek našel smaragd!",
+    en: "The hedgehog found the emerald!",
+  },
+  nextMaze: { sk: "Ďalšie bludisko", cs: "Další bludiště", en: "Next maze" },
+  footNote: {
+    sk: "Ovládanie: šípky na klávesnici alebo tlačidlá.",
+    cs: "Ovládání: šipky na klávesnici nebo tlačítka.",
+    en: "Controls: arrow keys or the buttons.",
+  },
+  up: { sk: "Hore", cs: "Nahoru", en: "Up" },
+  down: { sk: "Dole", cs: "Dolů", en: "Down" },
+  left: { sk: "Doľava", cs: "Doleva", en: "Left" },
+  right: { sk: "Doprava", cs: "Doprava", en: "Right" },
+};
+
+function applyI18n() {
+  document.title = t(L.pageTitle);
+  document.getElementById("title").textContent = t(L.title);
+  document.getElementById("diffLabel").textContent = T("difficulty");
+  document.getElementById("newMaze").textContent = t(L.newMaze);
+  document.getElementById("winTitle").textContent = "💎 " + T("wellDone");
+  document.getElementById("winMsg").textContent = t(L.winMsg);
+  document.getElementById("stepsLabel").textContent = T("steps");
+  document.getElementById("winNext").textContent = t(L.nextMaze);
+  document.getElementById("footNote").textContent = t(L.footNote);
+  document.getElementById("backLink").textContent = T("backToGames");
+  document.querySelectorAll(".dpad button").forEach(b => {
+    b.setAttribute("aria-label", t(L[b.dataset.dir]));
+  });
+}
+
 // size: rozmer mriežky
 // branch: 0 = dlhé chodby (DFS), 1 = veľa križovatiek (Prim-like)
 // braid: podiel slepých uličiek, ktoré sa otvoria do slučky (viac ciest k cieľu)
@@ -104,5 +146,6 @@ document.getElementById("winNext").addEventListener("click", newGame);
 // Tlačidlo po kliknutí pustí fokus, aby ho Enter/medzerník nestlačili znova.
 document.querySelectorAll("button").forEach(b => b.addEventListener("click", () => b.blur()));
 
+applyI18n();
 syncLevelUI();
 newGame();

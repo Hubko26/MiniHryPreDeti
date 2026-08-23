@@ -129,3 +129,12 @@ footer a { color: #2f7cff; text-decoration: none; }
 .pool .opt .labeled .lbl, .slot .labeled .lbl { font-size: .75rem; }
 .row-emoji .it { height: auto; min-height: 1.4em; padding: 2px 4px; }
 .row-emoji .it .lbl { font-size: .3em; }
+
+/* prepínač jazyka – vpravo hore */
+.langsw { display: flex; gap: 4px; margin-left: auto; }
+.langsw button {
+  font-size: .85rem; font-weight: 700; padding: 5px 9px; border-radius: 8px;
+  background: rgba(255,255,255,.75); color: #456; box-shadow: 0 2px 0 #9bc; min-width: 38px;
+}
+.langsw button.active { background: #2f7cff; color: #fff; box-shadow: 0 2px 0 #1a4fb0; }
+header { position: relative; }

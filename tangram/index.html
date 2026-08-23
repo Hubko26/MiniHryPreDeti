@@ -25,7 +25,7 @@
   <header>
     <h1>🔷 Tangram</h1>
     <div class="controls">
-      <span>Režim:</span>
+      <span id="lblMode">Režim:</span>
       <div class="levels" id="levels">
         <button data-level="1" title="farebná predloha">1</button>
         <button data-level="2" title="iba tieň">2</button>
@@ -58,7 +58,8 @@
     </div>
   </main>
 
-  <footer>Ťahaj dieliky na tieň. Ťuknutie na dielik = otočenie. · <a href="../">← Hry</a></footer>
+  <footer><span id="footTxt">Ťahaj dieliky na tieň. Ťuknutie na dielik = otočenie.</span> · <a href="../" id="backLink">← Hry</a></footer>
+  <script src="../shared/i18n.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

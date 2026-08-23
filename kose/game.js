@@ -1,23 +1,52 @@
 // Rozdeľ do skupín – dva košíky, každý obrázok patrí do jedného.
+const BASKETS = {
+  animals: { sk: "Zvieratá", cs: "Zvířata", en: "Animals" },
+  food: { sk: "Jedlo", cs: "Jídlo", en: "Food" },
+  flies: { sk: "Lieta", cs: "Létá", en: "Flies" },
+  noFly: { sk: "Nelieta", cs: "Nelétá", en: "Doesn't fly" },
+  hot: { sk: "Teplé", cs: "Teplé", en: "Hot" },
+  cold: { sk: "Studené", cs: "Studené", en: "Cold" },
+  inWater: { sk: "Vo vode", cs: "Ve vodě", en: "In water" },
+  onLand: { sk: "Na súši", cs: "Na souši", en: "On land" },
+  fruit: { sk: "Ovocie", cs: "Ovoce", en: "Fruit" },
+  veg: { sk: "Zelenina", cs: "Zelenina", en: "Vegetables" },
+  clothes: { sk: "Oblečenie", cs: "Oblečení", en: "Clothes" },
+  toys: { sk: "Hračky", cs: "Hračky", en: "Toys" },
+  ground: { sk: "Na zemi", cs: "Na zemi", en: "On the ground" },
+  air: { sk: "Vo vzduchu", cs: "Ve vzduchu", en: "In the air" },
+  day: { sk: "Deň", cs: "Den", en: "Day" },
+  night: { sk: "Noc", cs: "Noc", en: "Night" },
+};
+
 const SETS = [
-  { a: ["Zvieratá", "🐾", ["🐶", "🐱", "🐭", "🐸", "🐵", "🐼", "🦊", "🐻"]], b: ["Jedlo", "🍽️", ["🍎", "🍌", "🍕", "🍩", "🥕", "🍞", "🧀", "🍓"]] },
-  { a: ["Lieta", "🌤️", ["🦅", "✈️", "🦋", "🐝", "🎈", "🚁", "🦜", "🐦"]], b: ["Nelieta", "🌍", ["🐘", "🚗", "🐢", "🐟", "🏠", "🌳", "🐄", "🚲"]] },
-  { a: ["Teplé", "🔥", ["☀️", "🔥", "🌶️", "🏖️", "☕", "🌋", "🍲", "🧣"]], b: ["Studené", "❄️", ["❄️", "🧊", "⛄", "🍦", "🐧", "🥶", "🏔️", "🧤"]] },
-  { a: ["Vo vode", "🌊", ["🐟", "🐬", "🐙", "🦀", "⛵", "🐳", "🦈", "🐠"]], b: ["Na súši", "🏞️", ["🐘", "🦒", "🐄", "🚗", "🌳", "🐰", "🏠", "🦘"]] },
-  { a: ["Ovocie", "🍎", ["🍎", "🍌", "🍇", "🍓", "🍊", "🍉", "🍒", "🥝"]], b: ["Zelenina", "🥕", ["🥕", "🥦", "🌽", "🥒", "🍅", "🧅", "🥔", "🍆"]] },
-  { a: ["Oblečenie", "👕", ["👕", "👖", "🧥", "👗", "🧦", "🧢", "👟", "🧤"]], b: ["Hračky", "🧸", ["🧸", "⚽", "🪁", "🎲", "🧩", "🪀", "🚂", "🎈"]] },
-  { a: ["Na zemi", "🚗", ["🚗", "🚌", "🚲", "🚂", "🚜", "🏍️", "🚑", "🛴"]], b: ["Vo vzduchu", "✈️", ["✈️", "🚁", "🚀", "🎈", "🪁", "🛸", "🦅", "🦋"]] },
-  { a: ["Deň", "☀️", ["☀️", "🌞", "🌻", "🏖️", "🦋", "🌈", "⛱️", "🐓"]], b: ["Noc", "🌙", ["🌙", "⭐", "🦉", "😴", "🛏️", "🔦", "🦇", "🌌"]] },
+  { a: [BASKETS.animals, "🐾", ["🐶", "🐱", "🐭", "🐸", "🐵", "🐼", "🦊", "🐻"]], b: [BASKETS.food, "🍽️", ["🍎", "🍌", "🍕", "🍩", "🥕", "🍞", "🧀", "🍓"]] },
+  { a: [BASKETS.flies, "🌤️", ["🦅", "✈️", "🦋", "🐝", "🎈", "🚁", "🦜", "🐦"]], b: [BASKETS.noFly, "🌍", ["🐘", "🚗", "🐢", "🐟", "🏠", "🌳", "🐄", "🚲"]] },
+  { a: [BASKETS.hot, "🔥", ["☀️", "🔥", "🌶️", "🏖️", "☕", "🌋", "🍲", "🧣"]], b: [BASKETS.cold, "❄️", ["❄️", "🧊", "⛄", "🍦", "🐧", "🥶", "🏔️", "🧤"]] },
+  { a: [BASKETS.inWater, "🌊", ["🐟", "🐬", "🐙", "🦀", "⛵", "🐳", "🦈", "🐠"]], b: [BASKETS.onLand, "🏞️", ["🐘", "🦒", "🐄", "🚗", "🌳", "🐰", "🏠", "🦘"]] },
+  { a: [BASKETS.fruit, "🍎", ["🍎", "🍌", "🍇", "🍓", "🍊", "🍉", "🍒", "🥝"]], b: [BASKETS.veg, "🥕", ["🥕", "🥦", "🌽", "🥒", "🍅", "🧅", "🥔", "🍆"]] },
+  { a: [BASKETS.clothes, "👕", ["👕", "👖", "🧥", "👗", "🧦", "🧢", "👟", "🧤"]], b: [BASKETS.toys, "🧸", ["🧸", "⚽", "🪁", "🎲", "🧩", "🪀", "🚂", "🎈"]] },
+  { a: [BASKETS.ground, "🚗", ["🚗", "🚌", "🚲", "🚂", "🚜", "🏍️", "🚑", "🛴"]], b: [BASKETS.air, "✈️", ["✈️", "🚁", "🚀", "🎈", "🪁", "🛸", "🦅", "🦋"]] },
+  { a: [BASKETS.day, "☀️", ["☀️", "🌞", "🌻", "🏖️", "🦋", "🌈", "⛱️", "🐓"]], b: [BASKETS.night, "🌙", ["🌙", "⭐", "🦉", "😴", "🛏️", "🔦", "🦇", "🌌"]] },
 ];
+
+const WRONG_BASKET = {
+  sk: "Sem to nepatrí. Skús druhý košík.",
+  cs: "Sem to nepatří. Zkus druhý košík.",
+  en: "It doesn't go here. Try the other basket.",
+};
 const COUNT = { 1: 4, 2: 6, 3: 8 };
 
 let selectedItem = null;
 
 Quiz.mount({
-  title: "🧺 Rozdeľ do skupín",
+  title: { sk: "🧺 Rozdeľ do skupín", cs: "🧺 Rozděl do skupin", en: "🧺 Sort into Groups" },
   key: "kose",
   levels: 3,
-  footer: "Pretiahni obrázok do správneho košíka. ·",
+  footer: {
+    sk: "Pretiahni obrázok do správneho košíka. ·",
+    cs: "Přetáhni obrázek do správného košíku. ·",
+    en: "Drag each picture into the right basket. ·",
+  },
   onRound(level) {
     const n = COUNT[level];
     const set = Quiz.pick(SETS);
@@ -25,11 +54,11 @@ Quiz.mount({
     const items = Quiz.shuffle([...A.map(i => [i, "a"]), ...B.map(i => [i, "b"])]);
     let left = items.length;
     selectedItem = null;
-    Quiz.prompt("Kam patrí každý obrázok?");
+    Quiz.prompt({ sk: "Kam patrí každý obrázok?", cs: "Kam patří každý obrázek?", en: "Where does each picture belong?" });
     const area = Quiz.area(`
       <div class="baskets">
-        <div class="basket" data-k="a"><div class="lbl">${set.a[1]} ${set.a[0]}</div><div class="content"></div></div>
-        <div class="basket" data-k="b"><div class="lbl">${set.b[1]} ${set.b[0]}</div><div class="content"></div></div>
+        <div class="basket" data-k="a"><div class="lbl">${set.a[1]} ${t(set.a[0])}</div><div class="content"></div></div>
+        <div class="basket" data-k="b"><div class="lbl">${set.b[1]} ${t(set.b[0])}</div><div class="content"></div></div>
       </div>
       <div class="pool" id="pool"></div>`);
     const pool = area.querySelector("#pool");
@@ -46,7 +75,7 @@ Quiz.mount({
         left--;
         if (left === 0) Quiz.markCorrect();
       } else {
-        Quiz.markWrong(itemEl, "Sem to nepatrí. Skús druhý košík.");
+        Quiz.markWrong(itemEl, WRONG_BASKET);
         basket.classList.add("shake"); setTimeout(() => basket.classList.remove("shake"), 400);
       }
     }

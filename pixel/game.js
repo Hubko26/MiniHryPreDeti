@@ -1,36 +1,65 @@
 // Pixel maľovanka – vyfarbovanie podľa čísel. 0 = prázdne.
 
+// Lokálne (iba pre túto hru) preložiteľné texty.
+const L = {
+  title: { sk: "Pixel maľovanka", cs: "Pixelové omalovánky", en: "Pixel colouring" },
+  hint: {
+    sk: "Vyber farbu s číslom a vyfarbi políčka s rovnakým číslom.",
+    cs: "Vyber barvu s číslem a vybarvi políčka se stejným číslem.",
+    en: "Pick a numbered colour and fill the squares with that number.",
+  },
+};
+
+// „Ešte N políčok.“ so správnym tvarom podstatného mena.
+function remainingText(n) {
+  return t({
+    sk: `Ešte ${n} ${n === 1 ? "políčko" : n < 5 ? "políčka" : "políčok"}.`,
+    cs: `Ještě ${n} ${n === 1 ? "políčko" : n < 5 ? "políčka" : "políček"}.`,
+    en: `${n} ${n === 1 ? "square" : "squares"} left.`,
+  });
+}
+
+// „Je to X!“ – v angličtine so správnym členom a/an.
+function itIsText(name) {
+  const s = t(name);
+  return t({
+    sk: `Je to ${s}!`,
+    cs: `Je to ${s}!`,
+    en: `It's ${/^[aeiou]/i.test(s) ? "an" : "a"} ${s}!`,
+  });
+}
+
 const ARTS = [
-  { name: "srdce", ico: "❤️", level: 1, colors: { 1: "#e03131", 2: "#ffa8a8" }, rows: [
+  { name: { sk: "srdce", cs: "srdce", en: "heart" }, ico: "❤️", level: 1, colors: { 1: "#e03131", 2: "#ffa8a8" }, rows: [
     "00000000", "02100110", "12111111", "11111111", "01111110", "00111100", "00011000", "00000000" ] },
-  { name: "smajlík", ico: "😀", level: 1, colors: { 1: "#ffd43b", 2: "#343a40" }, rows: [
+  { name: { sk: "smajlík", cs: "smajlík", en: "smiley" }, ico: "😀", level: 1, colors: { 1: "#ffd43b", 2: "#343a40" }, rows: [
     "00111100", "01111110", "11211211", "11111111", "11111111", "12111121", "01122110", "00111100" ] },
-  { name: "jablko", ico: "🍎", level: 1, colors: { 1: "#e03131", 2: "#40c057", 3: "#8d5524" }, rows: [
+  { name: { sk: "jablko", cs: "jablko", en: "apple" }, ico: "🍎", level: 1, colors: { 1: "#e03131", 2: "#40c057", 3: "#8d5524" }, rows: [
     "00003000", "00032000", "01111110", "11111111", "11111111", "11111111", "01111110", "00110110" ] },
-  { name: "hríb", ico: "🍄", level: 1, colors: { 1: "#e03131", 2: "#fff5f5", 3: "#f1d9b5" }, rows: [
+  { name: { sk: "hríb", cs: "houba", en: "mushroom" }, ico: "🍄", level: 1, colors: { 1: "#e03131", 2: "#fff5f5", 3: "#f1d9b5" }, rows: [
     "00111100", "01211210", "11111111", "12111121", "11111111", "00333300", "00333300", "00333300" ] },
-  { name: "domček", ico: "🏠", level: 2, colors: { 1: "#e03131", 2: "#ffe066", 3: "#8d5524", 4: "#74c0fc", 5: "#40c057" }, rows: [
+  { name: { sk: "domček", cs: "domeček", en: "house" }, ico: "🏠", level: 2, colors: { 1: "#e03131", 2: "#ffe066", 3: "#8d5524", 4: "#74c0fc", 5: "#40c057" }, rows: [
     "0000110000", "0001111000", "0011111100", "0111111110", "1111111111",
     "0222222220", "0244224420", "0244224420", "0222332220", "5555555555" ] },
-  { name: "rybka", ico: "🐟", level: 2, colors: { 1: "#ff922b", 2: "#343a40", 3: "#74c0fc" }, rows: [
+  { name: { sk: "rybka", cs: "rybka", en: "fish" }, ico: "🐟", level: 2, colors: { 1: "#ff922b", 2: "#343a40", 3: "#74c0fc" }, rows: [
     "3333333313", "3333333113", "3311133113", "3111121111", "1111111111",
     "3111111113", "3311133113", "3333333113", "3333333313", "3333333333" ] },
-  { name: "kvietok", ico: "🌸", level: 2, colors: { 1: "#f783ac", 2: "#ffd43b", 3: "#40c057", 4: "#8ce99a" }, rows: [
+  { name: { sk: "kvietok", cs: "kytička", en: "flower" }, ico: "🌸", level: 2, colors: { 1: "#f783ac", 2: "#ffd43b", 3: "#40c057", 4: "#8ce99a" }, rows: [
     "0001111000", "0011111100", "0111221110", "0111221110", "0011111100",
     "0001331000", "0000330000", "0004330000", "0044330000", "0000330000" ] },
-  { name: "auto", ico: "🚗", level: 2, colors: { 1: "#339af0", 2: "#a5d8ff", 3: "#343a40", 4: "#ffd43b" }, rows: [
+  { name: { sk: "auto", cs: "auto", en: "car" }, ico: "🚗", level: 2, colors: { 1: "#339af0", 2: "#a5d8ff", 3: "#343a40", 4: "#ffd43b" }, rows: [
     "0000000000", "0000000000", "0011111100", "0122221210", "0122221210",
     "1111111111", "1111111114", "1331111331", "0330000330", "0000000000" ] },
-  { name: "raketa", ico: "🚀", level: 3, colors: { 1: "#e03131", 2: "#ced4da", 3: "#339af0", 4: "#ff922b", 5: "#ffd43b" }, rows: [
+  { name: { sk: "raketa", cs: "raketa", en: "rocket" }, ico: "🚀", level: 3, colors: { 1: "#e03131", 2: "#ced4da", 3: "#339af0", 4: "#ff922b", 5: "#ffd43b" }, rows: [
     "000001100000", "000011110000", "000111111000", "000112211000", "000122221000", "000123321000",
     "000123321000", "001122221100", "011122221110", "111112211111", "000044440000", "000005500000" ] },
-  { name: "ježko", ico: "🦔", level: 3, colors: { 1: "#1b4fd8", 2: "#f6c9a0", 3: "#ffffff", 4: "#1a7a3a", 5: "#111111" }, rows: [
+  { name: { sk: "ježko", cs: "ježek", en: "hedgehog" }, ico: "🦔", level: 3, colors: { 1: "#1b4fd8", 2: "#f6c9a0", 3: "#ffffff", 4: "#1a7a3a", 5: "#111111" }, rows: [
     "000000000000", "001100000000", "011110000000", "011111111100", "111111111110", "111113311110",
     "111113431110", "111113333110", "011111222215", "011111222211", "001111122210", "000000000000" ] },
-  { name: "kačička", ico: "🦆", level: 3, colors: { 1: "#ffd43b", 2: "#ff922b", 3: "#343a40", 4: "#74c0fc" }, rows: [
+  { name: { sk: "kačička", cs: "kachnička", en: "duckling" }, ico: "🦆", level: 3, colors: { 1: "#ffd43b", 2: "#ff922b", 3: "#343a40", 4: "#74c0fc" }, rows: [
     "444444444444", "444411114444", "444131111444", "444111112224", "444111114444", "444111444444",
     "441111111444", "411111111144", "111111111114", "411111111144", "444111111444", "444444444444" ] },
-  { name: "stromček", ico: "🎄", level: 3, colors: { 1: "#2f9e44", 2: "#ffd43b", 3: "#e03131", 4: "#8d5524" }, rows: [
+  { name: { sk: "stromček", cs: "stromeček", en: "tree" }, ico: "🎄", level: 3, colors: { 1: "#2f9e44", 2: "#ffd43b", 3: "#e03131", 4: "#8d5524" }, rows: [
     "000002000000", "000011100000", "000111110000", "001113111000", "000111110000", "001111111000",
     "011131113100", "001111111000", "011111311100", "111311111311", "000004400000", "000004400000" ] },
 ];
@@ -87,7 +116,7 @@ function renderPalette() {
 
 function updateStatus() {
   const total = Object.values(remaining).reduce((a, b) => a + b, 0);
-  statusEl.textContent = total ? `Ešte ${total} políčok.` : "Hotovo!";
+  statusEl.textContent = total ? remainingText(total) : T("done");
 }
 
 function paint(el) {
@@ -109,7 +138,7 @@ function paint(el) {
   if (Object.values(remaining).every(v => !v)) {
     gridEl.classList.add("done");
     document.getElementById("winIco").textContent = art.ico;
-    document.getElementById("winTxt").textContent = `Je to ${art.name}!`;
+    document.getElementById("winTxt").textContent = itIsText(art.name);
     setTimeout(() => winEl.classList.remove("hidden"), 600);
   }
 }
@@ -137,5 +166,16 @@ document.getElementById("newGame").addEventListener("click", newGame);
 document.getElementById("winNext").addEventListener("click", newGame);
 document.querySelectorAll("button").forEach(b => b.addEventListener("click", () => b.blur()));
 
+function applyTexts() {
+  document.title = t(L.title);
+  document.getElementById("title").textContent = `🎨 ${t(L.title)}`;
+  document.getElementById("lblLevel").textContent = T("difficulty");
+  document.getElementById("newGame").textContent = T("newPicture");
+  document.getElementById("winNext").textContent = T("nextPicture");
+  document.getElementById("footTxt").textContent = t(L.hint);
+  document.getElementById("backLink").textContent = T("backToGames");
+}
+
+applyTexts();
 syncLevelUI();
 newGame();

@@ -1,5 +1,36 @@
 // Obrázkové sudoku – 4×4 (boxy 2×2) a 6×6 (boxy 2×3).
 
+// Texty tejto hry (spoločné reťazce sú v shared/i18n.js cez T()).
+const TXT = {
+  title: { sk: "Obrázkové sudoku", cs: "Obrázkové sudoku", en: "Picture Sudoku" },
+  h1: { sk: "🧩 Obrázkové sudoku", cs: "🧩 Obrázkové sudoku", en: "🧩 Picture Sudoku" },
+  hint: {
+    sk: "V každom riadku, stĺpci a rámčeku musí byť každý obrázok len raz.",
+    cs: "V každém řádku, sloupci a rámečku musí být každý obrázek jen jednou.",
+    en: "Each picture appears once in every row, column and box.",
+  },
+  winMsg: { sk: "Sudoku vyriešené!", cs: "Sudoku vyřešeno!", en: "Sudoku solved!" },
+  winNext: { sk: "Ďalšie", cs: "Další", en: "Next" },
+  foot: {
+    sk: "Vyber obrázok dole, potom ťukni do políčka.",
+    cs: "Vyber obrázek dole, pak klepni do políčka.",
+    en: "Pick a picture below, then tap a cell.",
+  },
+};
+
+function applyTexts() {
+  document.title = t(TXT.title);
+  document.getElementById("title").textContent = t(TXT.h1);
+  document.getElementById("lblDifficulty").textContent = T("difficulty");
+  document.getElementById("newGame").textContent = T("newGame");
+  document.getElementById("hint").textContent = t(TXT.hint);
+  document.getElementById("winBig").textContent = "🎉 " + T("wellDone");
+  document.getElementById("winMsg").textContent = t(TXT.winMsg);
+  document.getElementById("winNext").textContent = t(TXT.winNext);
+  document.getElementById("footTxt").textContent = t(TXT.foot);
+  document.getElementById("backLink").textContent = T("backToGames");
+}
+
 const LEVELS = {
   1: { n: 4, blanks: 5 },
   2: { n: 4, blanks: 8 },
@@ -148,5 +179,6 @@ document.getElementById("newGame").addEventListener("click", newGame);
 document.getElementById("winNext").addEventListener("click", newGame);
 document.querySelectorAll("header button, #winNext").forEach(b => b.addEventListener("click", () => b.blur()));
 
+applyTexts();
 syncLevelUI();
 newGame();

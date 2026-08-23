@@ -33,9 +33,9 @@
 </head>
 <body>
   <header>
-    <h1>🔍 Čo nepatrí do skupiny?</h1>
+    <h1 id="title">🔍 Čo nepatrí do skupiny?</h1>
     <div class="controls">
-      <span>Obtiažnosť:</span>
+      <span id="difflabel">Obtiažnosť:</span>
       <div class="levels" id="levels">
         <button data-level="1">1</button>
         <button data-level="2">2</button>
@@ -46,13 +46,14 @@
   </header>
 
   <main>
-    <div class="question" id="question">Ktorý obrázok sem nepatrí?</div>
+    <div class="question" id="question"></div>
     <div class="cards" id="cards"></div>
     <div class="hint" id="hint"></div>
-    <button id="next" class="primary" hidden>Ďalej ▶</button>
+    <button id="next" class="primary" hidden></button>
   </main>
 
-  <footer><a href="../">← Hry</a></footer>
+  <footer><a href="../" id="backlink"></a></footer>
+  <script src="../shared/i18n.js"></script>
   <script src="../shared/names.js"></script>
   <script src="game.js"></script>
 </body>

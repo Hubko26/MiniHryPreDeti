@@ -3,6 +3,44 @@
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
+// Lokálne (iba pre túto hru) preložiteľné texty.
+const L = {
+  title: { sk: "Tangram", cs: "Tangram", en: "Tangram" },
+  free: {
+    sk: "Voľná hra – poskladaj, čo chceš.",
+    cs: "Volná hra – poskládej, co chceš.",
+    en: "Free play – build whatever you like.",
+  },
+  rotL: { sk: "⟲ Otoč", cs: "⟲ Otoč", en: "⟲ Rotate" },
+  rotR: { sk: "⟳ Otoč", cs: "⟳ Otoč", en: "⟳ Rotate" },
+  flip: { sk: "↔ Prevráť", cs: "↔ Převrátit", en: "↔ Flip" },
+  scatter: { sk: "🔀 Rozhádž", cs: "🔀 Rozházet", en: "🔀 Shuffle" },
+  lvl1: { sk: "farebná predloha", cs: "barevná předloha", en: "coloured guide" },
+  lvl2: { sk: "iba tieň", cs: "jen stín", en: "shadow only" },
+  lvl3: { sk: "voľná hra", cs: "volná hra", en: "free play" },
+  hint: {
+    sk: "Ťahaj dieliky na tieň. Ťuknutie na dielik = otočenie.",
+    cs: "Táhni dílky na stín. Klepnutí na dílek = otočení.",
+    en: "Drag pieces onto the shadow. Tap a piece to rotate it.",
+  },
+};
+
+// „Poskladaj: X“
+function buildText(name) {
+  const s = t(name);
+  return t({ sk: `Poskladaj: ${s}`, cs: `Poskládej: ${s}`, en: `Build: ${s}` });
+}
+
+// „Je to X!“ – v angličtine so správnym členom a/an.
+function itIsText(name) {
+  const s = t(name);
+  return t({
+    sk: `Je to ${s}!`,
+    cs: `Je to ${s}!`,
+    en: `It's ${/^[aeiou]/i.test(s) ? "an" : "a"} ${s}!`,
+  });
+}
+
 // Lokálne tvary (pred vycentrovaním na ťažisko).
 const SHAPES = {
   LT: { pts: [[0, 0], [4, 0], [2, 2]], color: "#ff6b6b" },
@@ -16,22 +54,22 @@ const COLORS2 = { LT: ["#ff6b6b", "#f06595"], ST: ["#ffd43b", "#fcc419"] };
 
 // Predlohy: polygóny vo svetových súradniciach.
 const PUZZLES = [
-  { name: "štvorec", ico: "🟥", targets: [
+  { name: { sk: "štvorec", cs: "čtverec", en: "square" }, ico: "🟥", targets: [
     ["LT", [[2, 3], [6, 3], [4, 5]]], ["LT", [[2, 3], [4, 5], [2, 7]]],
     ["MT", [[6, 5], [6, 7], [4, 7]]], ["SQ", [[4, 5], [5, 4], [6, 5], [5, 6]]],
     ["ST", [[5, 4], [6, 3], [6, 5]]], ["ST", [[3, 6], [4, 5], [5, 6]]],
     ["PAR", [[2, 7], [3, 6], [5, 6], [4, 7]]] ] },
-  { name: "raketa", ico: "🚀", targets: [
+  { name: { sk: "raketa", cs: "raketa", en: "rocket" }, ico: "🚀", targets: [
     ["LT", [[2, 4], [6, 4], [4, 2]]], ["LT", [[2, 4], [6, 4], [4, 6]]],
     ["MT", [[2, 4], [2, 6], [4, 6]]], ["ST", [[4, 6], [6, 6], [5, 5]]],
     ["ST", [[6, 4], [6, 6], [5, 5]]], ["SQ", [[4, 6], [5, 7], [4, 8], [3, 7]]],
     ["PAR", [[6, 6], [8, 6], [9, 7], [7, 7]]] ] },
-  { name: "loďka", ico: "⛵", targets: [
+  { name: { sk: "loďka", cs: "loďka", en: "boat" }, ico: "⛵", targets: [
     ["LT", [[2, 5], [6, 5], [4, 7]]], ["MT", [[2, 5], [2, 7], [4, 7]]],
     ["ST", [[6, 5], [6, 7], [5, 6]]], ["ST", [[4, 7], [6, 7], [5, 6]]],
     ["LT", [[4, 1], [4, 5], [2, 3]]], ["SQ", [[4, 3], [5, 2], [6, 3], [5, 4]]],
     ["PAR", [[6, 3], [8, 3], [7, 4], [5, 4]]] ] },
-  { name: "mačka", ico: "🐱", targets: [
+  { name: { sk: "mačka", cs: "kočka", en: "cat" }, ico: "🐱", targets: [
     ["SQ", [[3, 2], [4, 1], [5, 2], [4, 3]]], ["ST", [[3, 2], [2, 1], [2, 3]]],
     ["ST", [[5, 2], [6, 1], [6, 3]]], ["LT", [[2, 3], [6, 3], [4, 5]]],
     ["LT", [[2, 7], [6, 7], [4, 5]]], ["MT", [[6, 5], [6, 7], [8, 7]]],
@@ -71,13 +109,13 @@ function newGame() {
   winEl.classList.add("hidden");
   if (level === 3) {
     puzzle = null;
-    statusEl.textContent = "Voľná hra – poskladaj, čo chceš.";
+    statusEl.textContent = t(L.free);
   } else {
     let i;
     do { i = Math.floor(Math.random() * PUZZLES.length); } while (i === lastPuzzle);
     lastPuzzle = i;
     puzzle = PUZZLES[i];
-    statusEl.textContent = `Poskladaj: ${puzzle.name}`;
+    statusEl.textContent = buildText(puzzle.name);
   }
   renderTargets();
   scatter();
@@ -187,8 +225,8 @@ function checkSolved() {
 function win() {
   solved = true;
   document.getElementById("winIco").textContent = puzzle.ico;
-  document.getElementById("winTxt").textContent = `Je to ${puzzle.name}!`;
-  statusEl.textContent = "Hotovo!";
+  document.getElementById("winTxt").textContent = itIsText(puzzle.name);
+  statusEl.textContent = T("done");
   setTimeout(() => winEl.classList.remove("hidden"), 500);
 }
 
@@ -272,5 +310,21 @@ levelBtns.forEach(b => b.addEventListener("click", () => {
 }));
 document.querySelectorAll("button").forEach(b => b.addEventListener("click", () => b.blur()));
 
+function applyTexts() {
+  document.title = t(L.title);
+  document.getElementById("lblMode").textContent = T("mode");
+  document.getElementById("newGame").textContent = T("nextPicture");
+  document.getElementById("winNext").textContent = T("nextPicture");
+  document.getElementById("rotL").textContent = t(L.rotL);
+  document.getElementById("rotR").textContent = t(L.rotR);
+  document.getElementById("flip").textContent = t(L.flip);
+  document.getElementById("scatter").textContent = t(L.scatter);
+  const titles = [t(L.lvl1), t(L.lvl2), t(L.lvl3)];
+  levelBtns.forEach((b, i) => b.title = titles[i]);
+  document.getElementById("footTxt").textContent = t(L.hint);
+  document.getElementById("backLink").textContent = T("backToGames");
+}
+
+applyTexts();
 syncLevelUI();
 newGame();

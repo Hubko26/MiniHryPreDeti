@@ -5,15 +5,19 @@ const HARD = [["🐱", "🐈"], ["🙂", "🙃"], ["🍎", "🍏"], ["🐶", "�
 const CFG = { 1: { n: 3, set: EASY }, 2: { n: 4, set: EASY }, 3: { n: 4, set: HARD }, 4: { n: 5, set: HARD } };
 
 Quiz.mount({
-  title: "🔎 Nájdi rozdiel",
+  title: { sk: "🔎 Nájdi rozdiel", cs: "🔎 Najdi rozdíl", en: "🔎 Spot the difference" },
   key: "rozdiel",
   levels: 4,
-  footer: "Jeden obrázok je iný ako ostatné. Nájdi ho. ·",
+  footer: {
+    sk: "Jeden obrázok je iný ako ostatné. Nájdi ho. ·",
+    cs: "Jeden obrázek je jiný než ostatní. Najdi ho. ·",
+    en: "One picture is different from the others. Find it. ·",
+  },
   onRound(level) {
     const { n, set } = CFG[level];
     const [a, b] = Quiz.shuffle(Quiz.pick(set));
     const idx = Math.floor(Math.random() * n * n);
-    Quiz.prompt("Ktorý obrázok je iný?");
+    Quiz.prompt({ sk: "Ktorý obrázok je iný?", cs: "Který obrázek je jiný?", en: "Which picture is different?" });
     const area = Quiz.area(`<div class="grid" style="grid-template-columns:repeat(${n},1fr)"></div>`);
     const grid = area.querySelector(".grid");
     for (let i = 0; i < n * n; i++) {

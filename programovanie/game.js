@@ -1,4 +1,57 @@
-// Naprogramuj Sonica – dieťa naskladá príkazy dopredu, Sonic ich potom vykoná.
+// Naprogramuj ježka – dieťa naskladá príkazy dopredu, ježko ich potom vykoná.
+
+// ---------- Preklady ----------
+const L = {
+  pageTitle: { sk: "Naprogramuj ježka", cs: "Naprogramuj ježka", en: "Program the hedgehog" },
+  title: { sk: "🤖 Naprogramuj ježka", cs: "🤖 Naprogramuj ježka", en: "🤖 Program the hedgehog" },
+  newMap: { sk: "Nová mapa", cs: "Nová mapa", en: "New map" },
+  undo: { sk: "⌫ Zmaž", cs: "⌫ Smazat", en: "⌫ Delete" },
+  clear: { sk: "🗑 Všetko", cs: "🗑 Vše", en: "🗑 Clear all" },
+  run: { sk: "▶ Štart", cs: "▶ Start", en: "▶ Run" },
+  winMsg: { sk: "Program fungoval!", cs: "Program fungoval!", en: "The program worked!" },
+  cmdLabel: { sk: "Príkazov:", cs: "Příkazů:", en: "Commands:" },
+  nextMap: { sk: "Ďalšia mapa", cs: "Další mapa", en: "Next map" },
+  hint: {
+    sk: "Naskladaj šípky a stlač Štart.",
+    cs: "Naskládej šipky a stiskni Start.",
+    en: "Stack up the arrows and press Run.",
+  },
+  running: { sk: "Ježko beží…", cs: "Ježek běží…", en: "The hedgehog is running…" },
+  stuck: {
+    sk: "Ježko sa zastavil, ale smaragd nenašiel. Pridaj príkazy.",
+    cs: "Ježek se zastavil, ale smaragd nenašel. Přidej příkazy.",
+    en: "The hedgehog stopped without finding the emerald. Add more commands.",
+  },
+  emptyProgram: {
+    sk: "Tu sa zobrazia tvoje príkazy…",
+    cs: "Tady se zobrazí tvoje příkazy…",
+    en: "Your commands will show up here…",
+  },
+};
+
+// n = poradové číslo príkazu, ktorý narazil do steny
+function bumpMsg(n) {
+  return t({
+    sk: `Bum! Príkaz ${n} narazil do steny. Oprav program.`,
+    cs: `Bum! Příkaz ${n} narazil do zdi. Oprav program.`,
+    en: `Bump! Command ${n} hit a wall. Fix the program.`,
+  });
+}
+
+function applyI18n() {
+  document.title = t(L.pageTitle);
+  document.getElementById("title").textContent = t(L.title);
+  document.getElementById("diffLabel").textContent = T("difficulty");
+  document.getElementById("newMaze").textContent = t(L.newMap);
+  document.getElementById("undo").textContent = t(L.undo);
+  document.getElementById("clear").textContent = t(L.clear);
+  document.getElementById("run").textContent = t(L.run);
+  document.getElementById("winTitle").textContent = "💎 " + T("wellDone");
+  document.getElementById("winMsg").textContent = t(L.winMsg);
+  document.getElementById("cmdLabel").textContent = t(L.cmdLabel);
+  document.getElementById("winNext").textContent = t(L.nextMap);
+  document.getElementById("backLink").textContent = T("backToGames");
+}
 
 // maxPath: maximálna dĺžka najkratšej cesty (aby program nebol pridlhý)
 const LEVELS = {
@@ -60,7 +113,7 @@ function renderProgram(activeIdx = -1, badIdx = -1) {
   if (!program.length) {
     const e = document.createElement("span");
     e.className = "empty";
-    e.textContent = "Tu sa zobrazia tvoje príkazy…";
+    e.textContent = t(L.emptyProgram);
     programEl.appendChild(e);
     return;
   }
@@ -78,7 +131,7 @@ function newGame() {
   program = [];
   running = false;
   winEl.classList.add("hidden");
-  msgEl.textContent = "Naskladaj šípky a stlač Štart.";
+  msgEl.textContent = t(L.hint);
   render();
   renderProgram();
 }
@@ -95,7 +148,7 @@ async function run() {
   running = true;
   winEl.classList.add("hidden");
   reset();
-  msgEl.textContent = "Sonic beží…";
+  msgEl.textContent = t(L.running);
   await sleep(300);
   for (let i = 0; i < program.length; i++) {
     const dir = program[i];
@@ -103,7 +156,7 @@ async function run() {
     if (player.walls[dir]) {
       renderProgram(-1, i);
       document.getElementById("sonic").classList.add("shake");
-      msgEl.textContent = `Bum! Príkaz ${i + 1} narazil do steny. Oprav program.`;
+      msgEl.textContent = bumpMsg(i + 1);
       await sleep(600);
       document.getElementById("sonic").classList.remove("shake");
       running = false;
@@ -117,11 +170,11 @@ async function run() {
   renderProgram();
   if (player === maze.goal) {
     document.getElementById("cmdCount").textContent = program.length;
-    msgEl.textContent = "Hotovo!";
+    msgEl.textContent = T("done");
     await sleep(200);
     winEl.classList.remove("hidden");
   } else {
-    msgEl.textContent = "Sonic sa zastavil, ale smaragd nenašiel. Pridaj príkazy.";
+    msgEl.textContent = t(L.stuck);
   }
   running = false;
 }
@@ -169,5 +222,6 @@ levelBtns.forEach(b => b.addEventListener("click", () => {
   newGame();
 }));
 
+applyI18n();
 syncLevelUI();
 newGame();
