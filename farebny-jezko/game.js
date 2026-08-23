@@ -84,15 +84,15 @@ const colorById = id => COLORS.find(c => c.id === id);
 // gems: počet smaragdov na ceste (posledný je vždy na konci),
 // walls: podiel políčok mimo cesty, ktoré sú skaly (prekážky)
 const LEVELS = {
-  1: { size: 4, len: [2, 3], colors: 2, turns: 0, run: 0.5, gems: 1, walls: 0 },
-  2: { size: 5, len: [3, 5], colors: 2, turns: 1, run: 0.5, gems: 1, walls: 0 },
-  3: { size: 5, len: [4, 6], colors: 3, turns: 1, run: 0.45, gems: 1, walls: 0.1 },
-  4: { size: 6, len: [6, 8], colors: 3, turns: 2, run: 0.4, gems: 1, walls: 0.15 },
-  5: { size: 7, len: [8, 11], colors: 4, turns: 3, run: 0.35, gems: 1, walls: 0.2 },
-  6: { size: 8, len: [10, 13], colors: 3, turns: 3, run: 0.4, gems: 2, walls: 0.2 },
-  7: { size: 9, len: [12, 16], colors: 4, turns: 4, run: 0.35, gems: 3, walls: 0.22 },
-  8: { size: 10, len: [14, 19], colors: 4, turns: 5, run: 0.35, gems: 4, walls: 0.25 },
-  9: { size: 10, len: [18, 24], colors: 4, turns: 6, run: 0.3, gems: 5, walls: 0.28 },
+  1: { size: 4, len: [3, 4], colors: 2, turns: 1, run: 0.5, gems: 1, walls: 0.2 },
+  2: { size: 5, len: [4, 6], colors: 2, turns: 1, run: 0.5, gems: 1, walls: 0.25 },
+  3: { size: 5, len: [5, 7], colors: 3, turns: 2, run: 0.45, gems: 1, walls: 0.25 },
+  4: { size: 6, len: [7, 9], colors: 3, turns: 2, run: 0.4, gems: 1, walls: 0.28 },
+  5: { size: 7, len: [9, 12], colors: 4, turns: 3, run: 0.35, gems: 1, walls: 0.3 },
+  6: { size: 8, len: [11, 14], colors: 3, turns: 3, run: 0.4, gems: 2, walls: 0.3 },
+  7: { size: 9, len: [13, 17], colors: 4, turns: 4, run: 0.35, gems: 3, walls: 0.3 },
+  8: { size: 10, len: [15, 20], colors: 4, turns: 5, run: 0.35, gems: 4, walls: 0.32 },
+  9: { size: 10, len: [19, 25], colors: 4, turns: 6, run: 0.3, gems: 5, walls: 0.35 },
 };
 const WALL = "wall";
 const DIRS = {
@@ -152,15 +152,80 @@ function randomPath(cfg) {
   return null;
 }
 
-function newGame() {
-  const cfg = LEVELS[level];
-  size = cfg.size;
-  palette = COLORS.slice(0, cfg.colors);
-  let gen = randomPath(cfg);
-  if (!gen) gen = randomPath({ ...cfg, turns: 0 });
-  const { path } = gen;
-  // mriežka náhodných farieb
-  grid = Array.from({ length: size }, () => Array.from({ length: size }, () => pick(palette).id));
+// Najkratšia cesta po voľných políčkach (bez ohľadu na farby). Vráti zoznam políčok alebo null.
+function shortestPath(from, to) {
+  const prev = new Map([[key(from), null]]);
+  const q = [from];
+  while (q.length) {
+    const c = q.shift();
+    if (c.x === to.x && c.y === to.y) break;
+    for (const d of Object.values(DIRS)) {
+      const n = { x: c.x + d.dx, y: c.y + d.dy };
+      if (n.x < 0 || n.y < 0 || n.x >= size || n.y >= size) continue;
+      if (grid[n.y][n.x] === WALL || prev.has(key(n))) continue;
+      prev.set(key(n), c);
+      q.push(n);
+    }
+  }
+  if (!prev.has(key(to))) return null;
+  const out = [];
+  for (let c = to; c; c = prev.get(key(c))) out.unshift(c);
+  return out;
+}
+function turnsOf(cells) {
+  let turns = 0, last = null;
+  for (let i = 1; i < cells.length; i++) {
+    const d = (cells[i].x - cells[i - 1].x) + "," + (cells[i].y - cells[i - 1].y);
+    if (last && d !== last) turns++;
+    last = d;
+  }
+  return turns;
+}
+
+// Skaly: najprv náhodne mimo zamýšľanej cesty, potom pridávaj skaly na skratky,
+// kým najkratšia cesta štart → cieľ nie je aspoň taká dlhá a kľukatá ako zamýšľaná.
+// Zamýšľaná cesta ostáva vždy voľná, takže riešenie existuje.
+// Vráti true, ak sa podarilo (najkratšia cesta je aspoň taká dlhá ako zamýšľaná).
+function placeWalls(path, cfg) {
+  const onPath = new Set(path.map(key));
+  const free = [];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    if (onPath.has(x + "," + y)) continue;
+    if (Math.random() < cfg.walls) grid[y][x] = WALL; else free.push({ x, y });
+  }
+  // aspoň jedna skala vždy (malé mapy s malým podielom by inak ostali prázdne)
+  if (!grid.flat().includes(WALL) && free.length) { const c = free[rnd(free.length)]; grid[c.y][c.x] = WALL; }
+  const from = path[0], to = path[path.length - 1];
+  const wantLen = path.length - 1, wantTurns = cfg.turns;
+  for (let i = 0; i < 200; i++) {
+    const sp = shortestPath(from, to);
+    if (!sp) return false; // nemalo by nastať – cesta je voľná
+    if (sp.length - 1 >= wantLen && turnsOf(sp) >= wantTurns) return true;
+    // skratka existuje: zablokuj jedno jej políčko, ktoré nie je na zamýšľanej ceste
+    const off = sp.filter(c => !onPath.has(key(c)));
+    if (!off.length) return false; // skratka vedie len po našej ceste (cieľ hneď vedľa štartu)
+    const c = off[rnd(off.length)];
+    grid[c.y][c.x] = WALL;
+  }
+  return false;
+}
+
+// Vygeneruje cestu + farby + skaly; opakuje, kým skaly nezablokujú všetky skratky.
+function buildMap(cfg) {
+  let path;
+  for (let attempt = 0; attempt < 300; attempt++) {
+    let gen = randomPath(cfg);
+    if (!gen) gen = randomPath({ ...cfg, turns: 0 });
+    path = gen.path;
+    grid = Array.from({ length: size }, () => Array.from({ length: size }, () => pick(palette).id));
+    paintPath(path, cfg);
+    if (placeWalls(path, cfg)) break;
+  }
+  return path;
+}
+
+// Farby na ceste: úseky rovnakej farby, aspoň 2 rôzne farby na políčkach, z ktorých sa vykročí.
+function paintPath(path, cfg) {
   // farby na ceste: úseky rovnakej farby, ale aspoň 2 rôzne farby na ceste
   let prev = pick(palette).id;
   grid[path[0].y][path[0].x] = prev;
@@ -178,11 +243,13 @@ function newGame() {
       grid[p.y][p.x] = pick(palette.filter(c => c.id !== grid[p.y][p.x])).id;
     }
   }
-  // skaly mimo cesty
-  const onPath = new Set(path.map(key));
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    if (!onPath.has(x + "," + y) && Math.random() < cfg.walls) grid[y][x] = WALL;
-  }
+}
+
+function newGame() {
+  const cfg = LEVELS[level];
+  size = cfg.size;
+  palette = COLORS.slice(0, cfg.colors);
+  const path = buildMap(cfg);
   // smaragdy rovnomerne po ceste, posledný na konci
   gems = [];
   for (let j = 1; j <= cfg.gems; j++) {
