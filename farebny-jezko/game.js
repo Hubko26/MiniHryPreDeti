@@ -1,6 +1,7 @@
-// Farebný ježko – bez stien, zato farebné políčka. Každý príkaz = smer + farba.
-// Ježko vykoná krok len vtedy, keď políčko, na ktoré vstupuje, má farbu príkazu.
-// Inak "narazí" a vráti sa na štart.
+// Ježko Robotanik – farebné políčka, skaly, smaragdy. Každý príkaz = smer + farba.
+// Farba je PODMIENKA: príkaz "dole, zelená" = "ak stojíš na zelenom políčku, choď dole".
+// Ak ježko stojí na inej farbe, príkaz zlyhá a ježko sa vráti na štart.
+// Skaly a okraj mapy sa nedajú prejsť. Treba pozbierať všetky smaragdy.
 
 // ---------- Preklady ----------
 const L = {
@@ -14,20 +15,25 @@ const L = {
   cmdLabel: { sk: "Príkazov:", cs: "Příkazů:", en: "Commands:" },
   nextMap: { sk: "Ďalšia mapa", cs: "Další mapa", en: "Next map" },
   hint: {
-    sk: "Vyber farbu, potom šípku. Krok platí len na políčko tej farby.",
-    cs: "Vyber barvu, potom šipku. Krok platí jen na políčko té barvy.",
-    en: "Pick a colour, then an arrow. A step only works onto a square of that colour.",
+    sk: "Vyber farbu, potom šípku. Príkaz platí, len keď ježko stojí na políčku tej farby.",
+    cs: "Vyber barvu, potom šipku. Příkaz platí, jen když ježek stojí na políčku té barvy.",
+    en: "Pick a colour, then an arrow. The command only works while the hedgehog stands on that colour.",
   },
   legend: {
-    sk: "Farba príkazu = farba políčka, na ktoré ježko vstúpi.",
-    cs: "Barva příkazu = barva políčka, na které ježek vstoupí.",
-    en: "Command colour = colour of the square the hedgehog steps onto.",
+    sk: "Farba príkazu = farba políčka, na ktorom ježko práve stojí.",
+    cs: "Barva příkazu = barva políčka, na kterém ježek právě stojí.",
+    en: "Command colour = colour of the square the hedgehog is standing on.",
   },
   running: { sk: "Ježko beží…", cs: "Ježek běží…", en: "The hedgehog is running…" },
   stuck: {
-    sk: "Ježko sa zastavil, ale smaragd nenašiel. Je späť na štarte – pridaj príkazy.",
-    cs: "Ježek se zastavil, ale smaragd nenašel. Je zpátky na startu – přidej příkazy.",
-    en: "The hedgehog stopped without finding the emerald. It's back at the start – add more commands.",
+    sk: "Ježko sa zastavil, ale všetky smaragdy nenašiel. Je späť na štarte – pridaj príkazy.",
+    cs: "Ježek se zastavil, ale všechny smaragdy nenašel. Je zpátky na startu – přidej příkazy.",
+    en: "The hedgehog stopped without finding all the emeralds. It's back at the start – add more commands.",
+  },
+  legendWalls: {
+    sk: "Tmavé políčka sú skaly – cez ne sa nedá prejsť.",
+    cs: "Tmavá políčka jsou skály – přes ně se nedá projít.",
+    en: "Dark squares are rocks – you can't walk through them.",
   },
   emptyProgram: {
     sk: "Tu sa zobrazia tvoje príkazy…",
@@ -35,11 +41,25 @@ const L = {
     en: "Your commands will show up here…",
   },
 };
-function wrongColorMsg(n, want, got) {
+function wrongColorMsg(n, standing, got) {
   return t({
-    sk: `Príkaz ${n}: políčko je ${want}, ale príkaz bol ${got}. Ježko je späť na štarte.`,
-    cs: `Příkaz ${n}: políčko je ${want}, ale příkaz byl ${got}. Ježek je zpátky na startu.`,
-    en: `Command ${n}: the square is ${want}, but the command was ${got}. The hedgehog is back at the start.`,
+    sk: `Príkaz ${n}: ježko stojí na ${standing}, ale príkaz bol ${got}. Je späť na štarte.`,
+    cs: `Příkaz ${n}: ježek stojí na ${standing}, ale příkaz byl ${got}. Je zpátky na startu.`,
+    en: `Command ${n}: the hedgehog is standing on ${standing}, but the command was ${got}. It's back at the start.`,
+  });
+}
+function wallMsg(n) {
+  return t({
+    sk: `Príkaz ${n} narazil do skaly. Ježko je späť na štarte.`,
+    cs: `Příkaz ${n} narazil do skály. Ježek je zpátky na startu.`,
+    en: `Command ${n} hit a rock. The hedgehog is back at the start.`,
+  });
+}
+function gemsMsg(have, total) {
+  return t({
+    sk: `Smaragdy: ${have} / ${total}`,
+    cs: `Smaragdy: ${have} / ${total}`,
+    en: `Emeralds: ${have} / ${total}`,
   });
 }
 function edgeMsg(n) {
@@ -52,22 +72,29 @@ function edgeMsg(n) {
 
 // ---------- Farby ----------
 const COLORS = [
-  { id: "green", hex: "#40c057", name: { sk: "zelená", cs: "zelená", en: "green" } },
-  { id: "brown", hex: "#a5673f", name: { sk: "hnedá", cs: "hnědá", en: "brown" } },
-  { id: "blue", hex: "#339af0", name: { sk: "modrá", cs: "modrá", en: "blue" } },
-  { id: "yellow", hex: "#fcc419", name: { sk: "žltá", cs: "žlutá", en: "yellow" } },
+  { id: "green", hex: "#40c057", name: { sk: "zelená", cs: "zelená", en: "green" }, loc: { sk: "zelenej", cs: "zelené", en: "green" } },
+  { id: "brown", hex: "#a5673f", name: { sk: "hnedá", cs: "hnědá", en: "brown" }, loc: { sk: "hnedej", cs: "hnědé", en: "brown" } },
+  { id: "blue", hex: "#339af0", name: { sk: "modrá", cs: "modrá", en: "blue" }, loc: { sk: "modrej", cs: "modré", en: "blue" } },
+  { id: "yellow", hex: "#fcc419", name: { sk: "žltá", cs: "žlutá", en: "yellow" }, loc: { sk: "žltej", cs: "žluté", en: "yellow" } },
 ];
 const colorById = id => COLORS.find(c => c.id === id);
 
 // size: mriežka, len: dĺžka cesty (min–max), colors: koľko farieb, turns: min zákrut,
 // run: pravdepodobnosť, že ďalšie políčko cesty má rovnakú farbu (dlhšie farebné úseky)
+// gems: počet smaragdov na ceste (posledný je vždy na konci),
+// walls: podiel políčok mimo cesty, ktoré sú skaly (prekážky)
 const LEVELS = {
-  1: { size: 4, len: [2, 3], colors: 2, turns: 0, run: 0.5 },
-  2: { size: 5, len: [3, 5], colors: 2, turns: 1, run: 0.5 },
-  3: { size: 5, len: [4, 6], colors: 3, turns: 1, run: 0.45 },
-  4: { size: 6, len: [6, 8], colors: 3, turns: 2, run: 0.4 },
-  5: { size: 7, len: [8, 11], colors: 4, turns: 3, run: 0.35 },
+  1: { size: 4, len: [2, 3], colors: 2, turns: 0, run: 0.5, gems: 1, walls: 0 },
+  2: { size: 5, len: [3, 5], colors: 2, turns: 1, run: 0.5, gems: 1, walls: 0 },
+  3: { size: 5, len: [4, 6], colors: 3, turns: 1, run: 0.45, gems: 1, walls: 0.1 },
+  4: { size: 6, len: [6, 8], colors: 3, turns: 2, run: 0.4, gems: 1, walls: 0.15 },
+  5: { size: 7, len: [8, 11], colors: 4, turns: 3, run: 0.35, gems: 1, walls: 0.2 },
+  6: { size: 8, len: [10, 13], colors: 3, turns: 3, run: 0.4, gems: 2, walls: 0.2 },
+  7: { size: 9, len: [12, 16], colors: 4, turns: 4, run: 0.35, gems: 3, walls: 0.22 },
+  8: { size: 10, len: [14, 19], colors: 4, turns: 5, run: 0.35, gems: 4, walls: 0.25 },
+  9: { size: 10, len: [18, 24], colors: 4, turns: 6, run: 0.3, gems: 5, walls: 0.28 },
 };
+const WALL = "wall";
 const DIRS = {
   up: { dx: 0, dy: -1 }, down: { dx: 0, dy: 1 }, left: { dx: -1, dy: 0 }, right: { dx: 1, dy: 0 },
 };
@@ -83,6 +110,8 @@ const levelBtns = document.querySelectorAll("#levels button");
 
 let level = Number(localStorage.getItem("farebny.level")) || 1;
 let size, grid, start, goal, palette, player, program = [], running = false, selectedColor = "green", cell;
+let gems = [], collected = new Set(); // smaragdy: [{x,y}], zozbierané kľúče "x,y"
+const key = p => p.x + "," + p.y;
 
 const rnd = n => Math.floor(Math.random() * n);
 const pick = a => a[rnd(a.length)];
@@ -134,18 +163,34 @@ function newGame() {
   grid = Array.from({ length: size }, () => Array.from({ length: size }, () => pick(palette).id));
   // farby na ceste: úseky rovnakej farby, ale aspoň 2 rôzne farby na ceste
   let prev = pick(palette).id;
+  grid[path[0].y][path[0].x] = prev;
   for (let i = 1; i < path.length; i++) {
     const c = (Math.random() < cfg.run) ? prev : pick(palette.filter(p => p.id !== prev)).id;
     grid[path[i].y][path[i].x] = c;
     prev = c;
   }
-  if (path.length > 2) {
-    const colorsOnPath = new Set(path.slice(1).map(p => grid[p.y][p.x]));
+  // aspoň 2 rôzne farby na políčkach, z ktorých ježko vykročí (všetky okrem posledného)
+  const stepCells = path.slice(0, -1);
+  if (stepCells.length > 1) {
+    const colorsOnPath = new Set(stepCells.map(p => grid[p.y][p.x]));
     if (colorsOnPath.size < 2) {
-      const p = path[1 + rnd(path.length - 1)];
+      const p = stepCells[rnd(stepCells.length)];
       grid[p.y][p.x] = pick(palette.filter(c => c.id !== grid[p.y][p.x])).id;
     }
   }
+  // skaly mimo cesty
+  const onPath = new Set(path.map(key));
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    if (!onPath.has(x + "," + y) && Math.random() < cfg.walls) grid[y][x] = WALL;
+  }
+  // smaragdy rovnomerne po ceste, posledný na konci
+  gems = [];
+  for (let j = 1; j <= cfg.gems; j++) {
+    const idx = Math.round((path.length - 1) * j / cfg.gems);
+    const p = path[idx];
+    if (idx > 0 && !gems.some(g => g.x === p.x && g.y === p.y)) gems.push({ x: p.x, y: p.y });
+  }
+  collected = new Set();
   start = path[0];
   goal = path[path.length - 1];
   player = { ...start };
@@ -154,6 +199,7 @@ function newGame() {
   if (!palette.some(c => c.id === selectedColor)) selectedColor = palette[0].id;
   winEl.classList.add("hidden");
   msgEl.textContent = t(L.hint);
+  document.getElementById("legend").textContent = t(L.legend) + (cfg.walls ? " " + t(L.legendWalls) : "");
   renderColors();
   render();
   renderProgram();
@@ -168,17 +214,29 @@ function render() {
   svg.setAttribute("viewBox", `0 0 ${W} ${W}`);
   const g = Sprites.el("g");
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const isWall = grid[y][x] === WALL;
     g.appendChild(Sprites.el("rect", {
       x: PAD + x * cell + 2, y: PAD + y * cell + 2, width: cell - 4, height: cell - 4,
-      rx: cell * 0.12, fill: colorById(grid[y][x]).hex, id: `c${x}_${y}`,
+      rx: cell * 0.12, fill: isWall ? "#4b5563" : colorById(grid[y][x]).hex, id: `c${x}_${y}`,
     }));
+    if (isWall) {
+      // skala – pár svetlejších "kameňov"
+      const cx = PAD + x * cell + cell / 2, cy = PAD + y * cell + cell / 2;
+      g.appendChild(Sprites.el("ellipse", { cx: cx - cell * 0.15, cy: cy + cell * 0.1, rx: cell * 0.22, ry: cell * 0.16, fill: "#6b7280" }));
+      g.appendChild(Sprites.el("ellipse", { cx: cx + cell * 0.15, cy: cy - cell * 0.12, rx: cell * 0.18, ry: cell * 0.13, fill: "#9ca3af" }));
+    }
   }
   svg.appendChild(g);
   // štart označený
   const [sx, sy] = center(start);
   svg.appendChild(Sprites.el("circle", { cx: sx, cy: sy, r: cell * 0.44, fill: "none", stroke: "#fff", "stroke-width": 3, "stroke-dasharray": "6 4", opacity: 0.9 }));
-  const [gx, gy] = center(goal);
-  svg.appendChild(Sprites.emerald(gx, gy, cell * 0.34));
+  for (const gm of gems) {
+    const [gx, gy] = center(gm);
+    const e = Sprites.emerald(gx, gy, cell * 0.34);
+    e.setAttribute("id", `gem${gm.x}_${gm.y}`);
+    if (collected.has(key(gm))) e.style.display = "none";
+    svg.appendChild(e);
+  }
   const s = Sprites.sonic(cell * 0.36);
   s.setAttribute("id", "sonic");
   svg.appendChild(s);
@@ -225,7 +283,12 @@ function renderProgram(activeIdx = -1, badIdx = -1) {
   });
 }
 
-function reset() { player = { ...start }; placePlayer(false); }
+function reset() {
+  player = { ...start };
+  collected = new Set();
+  for (const gm of gems) { const e = document.getElementById(`gem${gm.x}_${gm.y}`); if (e) e.style.display = ""; }
+  placePlayer(false);
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function flashCell(p) {
@@ -248,11 +311,12 @@ async function run() {
     const d = DIRS[dir];
     const nx = player.x + d.dx, ny = player.y + d.dy;
     let fail = null;
-    if (nx < 0 || ny < 0 || nx >= size || ny >= size) fail = edgeMsg(i + 1);
-    else if (grid[ny][nx] !== color) {
-      fail = wrongColorMsg(i + 1, t(colorById(grid[ny][nx]).name), t(colorById(color).name));
-      flashCell({ x: nx, y: ny });
-    }
+    const standing = grid[player.y][player.x];
+    if (standing !== color) {
+      fail = wrongColorMsg(i + 1, t(colorById(standing).loc), t(colorById(color).name));
+      flashCell(player);
+    } else if (nx < 0 || ny < 0 || nx >= size || ny >= size) fail = edgeMsg(i + 1);
+    else if (grid[ny][nx] === WALL) { fail = wallMsg(i + 1); flashCell({ x: nx, y: ny }); }
     if (fail) {
       renderProgram(-1, i);
       document.getElementById("sonic").classList.add("shake");
@@ -266,9 +330,20 @@ async function run() {
     player = { x: nx, y: ny };
     placePlayer(true);
     await sleep(420);
+    const gem = gems.find(g => g.x === nx && g.y === ny);
+    if (gem && !collected.has(key(gem))) {
+      collected.add(key(gem));
+      const e = document.getElementById(`gem${gem.x}_${gem.y}`);
+      if (e) {
+        e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350 });
+        setTimeout(() => { e.style.display = "none"; }, 330);
+      }
+      if (gems.length > 1) msgEl.textContent = gemsMsg(collected.size, gems.length);
+      if (collected.size === gems.length) break;
+    }
   }
   renderProgram();
-  if (player.x === goal.x && player.y === goal.y) {
+  if (collected.size === gems.length) {
     document.getElementById("cmdCount").textContent = program.length;
     msgEl.textContent = T("done");
     await sleep(200);
