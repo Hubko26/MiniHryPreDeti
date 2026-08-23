@@ -18,9 +18,9 @@ const L = {
   },
   running: { sk: "Ježko beží…", cs: "Ježek běží…", en: "The hedgehog is running…" },
   stuck: {
-    sk: "Ježko sa zastavil, ale smaragd nenašiel. Pridaj príkazy.",
-    cs: "Ježek se zastavil, ale smaragd nenašel. Přidej příkazy.",
-    en: "The hedgehog stopped without finding the emerald. Add more commands.",
+    sk: "Ježko sa zastavil, ale smaragd nenašiel. Je späť na štarte – pridaj príkazy.",
+    cs: "Ježek se zastavil, ale smaragd nenašel. Je zpátky na startu – přidej příkazy.",
+    en: "The hedgehog stopped without finding the emerald. It's back at the start – add more commands.",
   },
   emptyProgram: {
     sk: "Tu sa zobrazia tvoje príkazy…",
@@ -32,9 +32,9 @@ const L = {
 // n = poradové číslo príkazu, ktorý narazil do steny
 function bumpMsg(n) {
   return t({
-    sk: `Bum! Príkaz ${n} narazil do steny. Oprav program.`,
-    cs: `Bum! Příkaz ${n} narazil do zdi. Oprav program.`,
-    en: `Bump! Command ${n} hit a wall. Fix the program.`,
+    sk: `Bum! Príkaz ${n} narazil do steny. Ježko je späť na štarte – oprav program.`,
+    cs: `Bum! Příkaz ${n} narazil do zdi. Ježek je zpátky na startu – oprav program.`,
+    en: `Bump! Command ${n} hit a wall. The hedgehog is back at the start – fix the program.`,
   });
 }
 
@@ -172,6 +172,9 @@ async function run() {
       msgEl.textContent = bumpMsg(i + 1);
       await sleep(600);
       document.getElementById("sonic").classList.remove("shake");
+      // Po náraze späť na štart – program vždy začína od začiatku.
+      await sleep(300);
+      reset();
       running = false;
       return;
     }
@@ -188,6 +191,8 @@ async function run() {
     winEl.classList.remove("hidden");
   } else {
     msgEl.textContent = t(L.stuck);
+    await sleep(900);
+    reset();
   }
   running = false;
 }
