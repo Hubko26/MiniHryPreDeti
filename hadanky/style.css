@@ -1,0 +1,6 @@
+.riddle {
+  background: #fff; border-radius: 18px; padding: 18px 22px; box-shadow: 0 5px 0 #9bc;
+  width: min(92vw, 600px); font-size: clamp(1.2rem, 4.5vw, 1.6rem); line-height: 1.4; font-weight: 600;
+}
+.age { font-size: .85rem; color: #678; font-weight: normal; margin-top: 6px; }
+.opt .word { font-size: 1rem; font-weight: 600; color: #345; margin-top: 4px; }

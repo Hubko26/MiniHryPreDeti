@@ -1,0 +1,11 @@
+.baskets { display: flex; gap: 14px; width: min(95vw, 640px); }
+.basket {
+  flex: 1; min-height: 150px; background: #fff; border-radius: 18px; padding: 10px;
+  box-shadow: 0 5px 0 #9bc; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+}
+.basket .lbl { font-weight: 700; font-size: 1.2rem; text-align: center; color: #345; }
+.basket .content { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-size: 2.2rem; }
+.pool .opt.sel { outline: 4px solid #ffd33d; }
+.basket.over { outline: 4px solid #ffd33d; background: #fff8dc; }
+.opt.ghost { position: fixed; pointer-events: none; z-index: 10; opacity: .85; transform: scale(1.1); box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+.pool .opt { touch-action: none; }

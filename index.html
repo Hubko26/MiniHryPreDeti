@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hry pre deti</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #7ec8ff 0%, #dff3ff 100%);
+      color: #123;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 40px; }
+    a.back { color: #456; text-decoration: none; font-size: 14px; }
+    h1 { font-size: 2rem; margin: 10px 0 6px; }
+    h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; color: #456; margin: 22px 0 10px; }
+    .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .game {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      background: #fff; border-radius: 16px; padding: 22px 14px;
+      text-decoration: none; color: inherit;
+      box-shadow: 0 4px 0 #9bc;
+      transition: transform .1s;
+    }
+    .game:active { transform: translateY(3px); box-shadow: none; }
+    .game .ico { font-size: 3rem; }
+    .game .t { font-size: 1.15rem; font-weight: 600; text-align: center; }
+    .game .d { font-size: .85rem; color: #567; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/">← Rozcestník</a>
+    <h1>🎮 Hry pre deti</h1>
+
+    <h2>Logické</h2>
+    <div class="games">
+      <a class="game" href="bludisko/">
+        <span class="ico">🌀</span>
+        <span class="t">Bludisko</span>
+        <span class="d">Sonic hľadá zelený smaragd</span>
+      </a>
+      <a class="game" href="programovanie/">
+        <span class="ico">🤖</span>
+        <span class="t">Naprogramuj Sonica</span>
+        <span class="d">Naskladaj šípky, Sonic ich vykoná</span>
+      </a>
+      <a class="game" href="nepatri/">
+        <span class="ico">🔍</span>
+        <span class="t">Čo nepatrí?</span>
+        <span class="d">Nájdi obrázok, ktorý je iný</span>
+      </a>
+      <a class="game" href="vzor/">
+        <span class="ico">🔁</span>
+        <span class="t">Doplň vzor</span>
+        <span class="d">Čo nasleduje v rade?</span>
+      </a>
+      <a class="game" href="sudoku/">
+        <span class="ico">🧩</span>
+        <span class="t">Obrázkové sudoku</span>
+        <span class="d">4×4 a 6×6 s obrázkami</span>
+      </a>
+      <a class="game" href="pary/">
+        <span class="ico">🔗</span>
+        <span class="t">Čo patrí k sebe?</span>
+        <span class="d">Kľúč → dvere, včela → med</span>
+      </a>
+      <a class="game" href="matica/">
+        <span class="ico">🔲</span>
+        <span class="t">Doplň mriežku</span>
+        <span class="d">Riadok = tvar, stĺpec = farba</span>
+      </a>
+      <a class="game" href="zorad/">
+        <span class="ico">📏</span>
+        <span class="t">Zoraď</span>
+        <span class="d">Od najmenšieho, ako rastie…</span>
+      </a>
+      <a class="game" href="pribeh/">
+        <span class="ico">⏳</span>
+        <span class="t">Čo bolo prvé?</span>
+        <span class="d">Zoraď príbeh podľa času</span>
+      </a>
+      <a class="game" href="kose/">
+        <span class="ico">🧺</span>
+        <span class="t">Rozdeľ do skupín</span>
+        <span class="d">Dva košíky, kam čo patrí</span>
+      </a>
+      <a class="game" href="rozdiel/">
+        <span class="ico">🔎</span>
+        <span class="t">Nájdi rozdiel</span>
+        <span class="d">Jeden obrázok v mriežke je iný</span>
+      </a>
+      <a class="game" href="zmena/">
+        <span class="ico">👀</span>
+        <span class="t">Čo sa zmenilo?</span>
+        <span class="d">Zapamätaj si rad, niečo sa vymení</span>
+      </a>
+      <a class="game" href="tiene/">
+        <span class="ico">🌑</span>
+        <span class="t">Tiene</span>
+        <span class="d">Ktorý tieň patrí k obrázku?</span>
+      </a>
+      <a class="game" href="pocitaj/">
+        <span class="ico">🔢</span>
+        <span class="t">Koľko je?</span>
+        <span class="d">Spočítaj, porovnaj</span>
+      </a>
+      <a class="game" href="hadanky/">
+        <span class="ico">🤔</span>
+        <span class="t">Hádanky</span>
+        <span class="d">Podľa veku: 3–4, 5–6, 7+ rokov</span>
+      </a>
+      <a class="game" href="vaha/">
+        <span class="ico">⚖️</span>
+        <span class="t">Váha</span>
+        <span class="d">Čo je ťažšie? Obrázkové rovnice</span>
+      </a>
+    </div>
+
+    <h2>Kreatívne</h2>
+    <div class="games">
+      <a class="game" href="bodky/">
+        <span class="ico">🔢</span>
+        <span class="t">Spoj bodky</span>
+        <span class="d">Čísla po poradí, vznikne obrázok</span>
+      </a>
+      <a class="game" href="pixel/">
+        <span class="ico">🎨</span>
+        <span class="t">Pixel maľovanka</span>
+        <span class="d">Vyfarbi políčka podľa čísel</span>
+      </a>
+      <a class="game" href="tangram/">
+        <span class="ico">🔷</span>
+        <span class="t">Tangram</span>
+        <span class="d">Poskladaj obrázok zo 7 dielikov</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

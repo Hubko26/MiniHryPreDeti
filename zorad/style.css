@@ -1,0 +1,3 @@
+.pool .opt, .slot { font-size: clamp(1.3rem, 5.5vw, 2.4rem); line-height: 1.1; word-break: break-all; }
+.pool .opt { width: clamp(80px, 20vw, 120px); height: clamp(80px, 20vw, 120px); }
+.slot { width: clamp(70px, 17vw, 110px); height: clamp(70px, 17vw, 110px); }

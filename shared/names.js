@@ -1,0 +1,58 @@
+// Slovenské názvy emoji – zobrazujú sa ako popisky pod obrázkami.
+const NAMES = {
+  "1️⃣": "jeden", "2️⃣": "dva", "3️⃣": "tri", "4️⃣": "štyri", "5️⃣": "päť", "7️⃣": "sedem", "9️⃣": "deväť",
+  "⏰": "budík", "⏳": "hodiny", "☀️": "slnko", "☁️": "oblak", "☂️": "dáždnik", "☔": "dáždnik", "☕": "káva",
+  "⚡": "blesk", "⚽": "lopta", "⛄": "snehuliak", "⛈️": "búrka", "⛱️": "slnečník", "⛵": "plachetnica", "⛺": "stan",
+  "⛽": "benzín", "✂️": "nožnice", "✈️": "lietadlo", "✉️": "list", "✏️": "ceruzka", "❄️": "sneh", "❤️": "srdce",
+  "⭐": "hviezda", "🌃": "noc", "🌅": "ráno", "🌇": "večer", "🌈": "dúha", "🌊": "vlna", "🌋": "sopka", "🌌": "hviezdy",
+  "🌍": "Zem", "🌑": "nov", "🌓": "polmesiac", "🌕": "spln", "🌙": "mesiac", "🌚": "mesiac", "🌝": "mesiac",
+  "🌞": "slnko", "🌤️": "slnečno", "🌧️": "dážď", "🌨️": "sneženie", "🌪️": "tornádo", "🌫️": "hmla", "🌭": "hotdog",
+  "🌰": "gaštan", "🌱": "klíčok", "🌳": "strom", "🌴": "palma", "🌵": "kaktus", "🌶️": "paprička", "🌷": "tulipán",
+  "🌸": "kvet", "🌹": "ruža", "🌻": "slnečnica", "🌽": "kukurica", "🌾": "obilie", "🌿": "rastlinka", "🍀": "štvorlístok",
+  "🍄": "hríb", "🍅": "paradajka", "🍆": "baklažán", "🍇": "hrozno", "🍈": "melón", "🍉": "melón", "🍊": "pomaranč",
+  "🍋": "citrón", "🍌": "banán", "🍍": "ananás", "🍎": "jablko", "🍏": "jablko", "🍐": "hruška", "🍑": "broskyňa",
+  "🍒": "čerešne", "🍓": "jahoda", "🍔": "hamburger", "🍕": "pizza", "🍜": "polievka", "🍝": "špagety", "🍞": "chlieb",
+  "🍟": "hranolky", "🍦": "zmrzlina", "🍩": "šiška", "🍪": "keks", "🍯": "med", "🍲": "jedlo", "🍳": "praženica",
+  "🍼": "bábätko", "🍽️": "tanier", "🎁": "darček", "🎂": "torta", "🎃": "tekvica", "🎄": "stromček", "🎈": "balón",
+  "🎉": "oslava", "🎋": "bambus", "🎣": "udica", "🎯": "terč", "🎲": "kocka", "🎵": "hudba", "🎷": "saxofón",
+  "🎸": "gitara", "🎹": "klavír", "🎺": "trúbka", "🎻": "husle", "🎾": "tenis", "🏀": "basketbal", "🏍️": "motorka",
+  "🏔️": "hory", "🏖️": "pláž", "🏞️": "príroda", "🏠": "dom", "🏫": "škôlka", "🏰": "hrad", "🐄": "krava", "🐈": "mačka",
+  "🐊": "krokodíl", "🐌": "slimák", "🐍": "had", "🐎": "kôň", "🐓": "kohút", "🐔": "sliepka", "🐕": "pes", "🐘": "slon",
+  "🐙": "chobotnica", "🐚": "mušľa", "🐛": "húsenica", "🐜": "mravec", "🐝": "včela", "🐞": "lienka", "🐟": "ryba",
+  "🐠": "rybka", "🐢": "korytnačka", "🐣": "kuriatko", "🐥": "kuriatko", "🐦": "vtáčik", "🐧": "tučniak", "🐨": "koala",
+  "🐪": "ťava", "🐬": "delfín", "🐭": "myš", "🐮": "krava", "🐯": "tiger", "🐰": "zajac", "🐱": "mačka", "🐳": "veľryba",
+  "🐴": "kôň", "🐵": "opica", "🐶": "pes", "🐷": "prasa", "🐸": "žaba", "🐹": "škrečok", "🐻": "medveď", "🐼": "panda",
+  "🐾": "labky", "🐿️": "veverička", "👑": "koruna", "👒": "klobúk", "👓": "okuliare", "👕": "tričko", "👖": "nohavice",
+  "👗": "šaty", "👟": "tenisky", "💙": "srdce", "💚": "srdce", "💛": "srdce", "💜": "srdce", "💡": "žiarovka",
+  "💦": "kvapky", "💧": "kvapka", "💨": "vietor", "📄": "papier", "📅": "kalendár", "📖": "kniha", "📛": "menovka",
+  "📦": "krabica", "📬": "schránka", "📮": "schránka", "📱": "telefón", "📷": "fotoaparát", "📺": "televízor",
+  "📻": "rádio", "🔑": "kľúč", "🔔": "zvonček", "🔥": "oheň", "🔦": "baterka", "🔧": "kľúč", "🔨": "kladivo",
+  "🔩": "skrutka", "🔴": "kruh", "🔵": "kruh", "🔶": "kosoštvorec", "🔷": "kosoštvorec", "🕯️": "sviečka", "🕳️": "jama",
+  "🕷️": "pavúk", "🖼️": "obraz", "🗝️": "kľúč", "🗺️": "mapa", "🗻": "hora", "😀": "úsmev", "😂": "smiech", "😃": "úsmev",
+  "😋": "mňam", "😍": "zaľúbený", "😎": "frajer", "😡": "nahnevaný", "😢": "plač", "😴": "spánok", "😸": "mačka",
+  "😺": "mačka", "🙂": "úsmev", "🙃": "hore nohami", "🚀": "raketa", "🚁": "vrtuľník", "🚂": "vlak", "🚌": "autobus",
+  "🚐": "dodávka", "🚑": "sanitka", "🚒": "hasiči", "🚕": "taxík", "🚗": "auto", "🚙": "auto", "🚜": "traktor",
+  "🚢": "loď", "🚪": "dvere", "🚲": "bicykel", "🚿": "sprcha", "🛁": "vaňa", "🛏️": "posteľ", "🛒": "nákup",
+  "🛗": "výťah", "🛤️": "koľajnice", "🛴": "kolobežka", "🛸": "UFO", "🟠": "kruh", "🟡": "kruh", "🟢": "kruh",
+  "🟣": "kruh", "🟥": "štvorec", "🟦": "štvorec", "🟧": "štvorec", "🟨": "štvorec", "🟩": "štvorec", "🟪": "štvorec",
+  "🤧": "nádcha", "🤫": "ticho", "🤴": "princ", "🥀": "zvädnutý", "🥁": "bubon", "🥐": "croissant", "🥒": "uhorka",
+  "🥔": "zemiak", "🥕": "mrkva", "🥚": "vajce", "🥛": "mlieko", "🥜": "oriešok", "🥝": "kivi", "🥞": "palacinky",
+  "🥦": "brokolica", "🥪": "sendvič", "🥬": "šalát", "🥭": "mango", "🥶": "zima", "🥾": "čižmy", "🦀": "krab",
+  "🦁": "lev", "🦄": "jednorožec", "🦅": "orol", "🦆": "kačka", "🦇": "netopier", "🦈": "žralok", "🦉": "sova",
+  "🦊": "líška", "🦋": "motýľ", "🦏": "nosorožec", "🦐": "kreveta", "🦒": "žirafa", "🦓": "zebra", "🦗": "kobylka",
+  "🦘": "kengura", "🦛": "hroch", "🦜": "papagáj", "🦩": "plameniak", "🦴": "kosť", "🦷": "zub", "🧀": "syr",
+  "🧁": "koláčik", "🧅": "cibuľa", "🧈": "maslo", "🧊": "ľad", "🧑": "dospelý", "🧒": "dieťa", "🧓": "starký",
+  "🧠": "mozog", "🧡": "srdce", "🧢": "šiltovka", "🧣": "šál", "🧤": "rukavice", "🧥": "bunda", "🧦": "ponožky",
+  "🧧": "obálka", "🧩": "puzzle", "🧰": "náradie", "🧱": "tehly", "🧸": "medvedík", "🧺": "košík", "🧻": "uterák",
+  "🧼": "mydlo", "🧽": "špongia", "🩳": "kraťasy", "🪀": "jojo", "🪁": "šarkan", "🪑": "stolička", "🪗": "harmonika",
+  "🪚": "píla", "🪛": "skrutkovač", "🪜": "rebrík", "🪟": "okno", "🪡": "ihla", "🪥": "kefka", "🪮": "hrebeň",
+  "🪰": "svetluška", "🪲": "chrobák", "🫐": "čučoriedky", "🫑": "paprika", "🎾": "loptička", "⬆️": "šípka", "↗️": "šípka",
+  "🌊": "more", "🔎": "lupa",
+};
+
+// Popisok pod obrázok (prázdny, ak názov nepoznáme alebo je to viac emoji).
+function nameOf(s) { return NAMES[s] || ""; }
+function withLabel(s, cls = "lbl") {
+  const n = nameOf(s);
+  return n ? `<div class="labeled"><div>${s}</div><div class="${cls}">${n}</div></div>` : s;
+}

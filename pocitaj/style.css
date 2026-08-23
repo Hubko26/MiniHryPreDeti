@@ -1,0 +1,5 @@
+.opt.grp { font-size: 1rem; padding: 4px; min-height: 0; background: transparent; box-shadow: none; }
+.opt.grp .row-emoji { font-size: clamp(1.6rem, 6vw, 2.4rem); width: 100%; gap: 6px; padding: 10px; }
+.opt.grp.right .row-emoji { background: #b9f2c4; }
+.opt.grp.wrong .row-emoji { background: #ffc9c9; }
+.options.wide { width: min(95vw, 700px); }

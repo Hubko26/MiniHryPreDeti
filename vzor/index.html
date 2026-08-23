@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Doplň vzor</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <style>
+    .question { font-size: 1.4rem; font-weight: 600; text-align: center; margin-top: 6px; }
+    .seq {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      width: min(95vw, 720px);
+      background: #fff; border-radius: 18px; padding: 14px;
+      box-shadow: 0 5px 0 #9bc;
+    }
+    .tile {
+      width: clamp(48px, 11vw, 80px); height: clamp(48px, 11vw, 80px);
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px; background: #f3f7ff;
+    }
+    .tile.q { background: #ffe9a8; border: 3px dashed #e0b000; font-weight: bold; color: #a07000; }
+    .tile.q.filled { border-style: solid; background: #b9f2c4; border-color: #2f9e44; }
+    .tile { height: auto; min-height: clamp(48px, 11vw, 80px); padding: 4px 2px; }
+    .tile .lbl.sm { font-size: .65rem; }
+    .opt .lbl { font-size: .9rem; }
+    .options { display: flex; gap: 16px; margin-top: 6px; }
+    .opt {
+      width: clamp(70px, 20vw, 110px); height: clamp(70px, 20vw, 110px);
+      font-size: clamp(2.6rem, 10vw, 4.5rem);
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; border-radius: 20px; box-shadow: 0 5px 0 #9bc; cursor: pointer;
+    }
+    .opt:active { transform: translateY(3px); box-shadow: none; }
+    .opt.wrong { background: #ffc9c9; }
+    .opt.right { background: #b9f2c4; }
+    .hint { font-size: 1rem; color: #567; min-height: 1.4em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔁 Doplň vzor</h1>
+    <div class="controls">
+      <span>Obtiažnosť:</span>
+      <div class="levels" id="levels">
+        <button data-level="1">1</button>
+        <button data-level="2">2</button>
+        <button data-level="3">3</button>
+        <button data-level="4">4</button>
+      </div>
+      <div class="score">⭐ <span id="score">0</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="question">Čo nasleduje?</div>
+    <div class="seq" id="seq"></div>
+    <div class="options" id="options"></div>
+    <div class="hint" id="hint"></div>
+  </main>
+
+  <footer><a href="../">← Hry</a></footer>
+  <script src="../shared/names.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

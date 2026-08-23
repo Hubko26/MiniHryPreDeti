@@ -1,0 +1,173 @@
+// Naprogramuj Sonica – dieťa naskladá príkazy dopredu, Sonic ich potom vykoná.
+
+// maxPath: maximálna dĺžka najkratšej cesty (aby program nebol pridlhý)
+const LEVELS = {
+  1: { size: 3, branch: 0.2, braid: 0.1, maxPath: 3 },
+  2: { size: 4, branch: 0.3, braid: 0.3, maxPath: 5 },
+  3: { size: 5, branch: 0.4, braid: 0.2, maxPath: 7 },
+  4: { size: 6, branch: 0.5, braid: 0.2, maxPath: 10 },
+  5: { size: 7, branch: 0.6, braid: 0.1, maxPath: 14 },
+};
+const ARROWS = { up: "▲", down: "▼", left: "◀", right: "▶" };
+const PAD = 10, W = 480;
+const DIRS = MazeGen.DIRS;
+
+const svg = document.getElementById("maze");
+const programEl = document.getElementById("program");
+const msgEl = document.getElementById("msg");
+const winEl = document.getElementById("win");
+const levelBtns = document.querySelectorAll("#levels button");
+
+let level = Number(localStorage.getItem("prog.level")) || 1;
+let maze, cell, player, program = [], running = false;
+
+function center(c) {
+  return [PAD + c.x * cell + cell / 2, PAD + c.y * cell + cell / 2];
+}
+
+// Generuj, kým najkratšia cesta nie je primerane dlhá.
+function makeMaze(cfg) {
+  for (let i = 0; i < 50; i++) {
+    const m = MazeGen.generate(cfg);
+    const len = MazeGen.solve(m, m.start, m.goal).length;
+    if (len <= cfg.maxPath && len >= 2) return m;
+  }
+  return MazeGen.generate(cfg);
+}
+
+function render() {
+  svg.innerHTML = "";
+  cell = (W - 2 * PAD) / maze.size;
+  svg.setAttribute("viewBox", `0 0 ${W} ${W}`);
+  svg.appendChild(Sprites.mazeWalls(maze, PAD, cell));
+  const [gx, gy] = center(maze.goal);
+  svg.appendChild(Sprites.emerald(gx, gy, cell * 0.36));
+  const s = Sprites.sonic(cell * 0.38);
+  s.setAttribute("id", "sonic");
+  svg.appendChild(s);
+  placePlayer(false);
+}
+
+function placePlayer(animate) {
+  const s = document.getElementById("sonic");
+  const [cx, cy] = center(player);
+  s.style.transition = animate ? "transform .3s ease-in-out" : "none";
+  s.style.transform = `translate(${cx}px, ${cy}px)`;
+}
+
+function renderProgram(activeIdx = -1, badIdx = -1) {
+  programEl.innerHTML = "";
+  if (!program.length) {
+    const e = document.createElement("span");
+    e.className = "empty";
+    e.textContent = "Tu sa zobrazia tvoje príkazy…";
+    programEl.appendChild(e);
+    return;
+  }
+  program.forEach((dir, i) => {
+    const d = document.createElement("div");
+    d.className = "cmd" + (i === activeIdx ? " active" : "") + (i === badIdx ? " bad" : "");
+    d.innerHTML = `<span class="n">${i + 1}</span>${ARROWS[dir]}`;
+    programEl.appendChild(d);
+  });
+}
+
+function newGame() {
+  maze = makeMaze(LEVELS[level]);
+  player = maze.start;
+  program = [];
+  running = false;
+  winEl.classList.add("hidden");
+  msgEl.textContent = "Naskladaj šípky a stlač Štart.";
+  render();
+  renderProgram();
+}
+
+function reset() {
+  player = maze.start;
+  placePlayer(false);
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function run() {
+  if (running || !program.length) return;
+  running = true;
+  winEl.classList.add("hidden");
+  reset();
+  msgEl.textContent = "Sonic beží…";
+  await sleep(300);
+  for (let i = 0; i < program.length; i++) {
+    const dir = program[i];
+    renderProgram(i);
+    if (player.walls[dir]) {
+      renderProgram(-1, i);
+      document.getElementById("sonic").classList.add("shake");
+      msgEl.textContent = `Bum! Príkaz ${i + 1} narazil do steny. Oprav program.`;
+      await sleep(600);
+      document.getElementById("sonic").classList.remove("shake");
+      running = false;
+      return;
+    }
+    const d = DIRS[dir];
+    player = maze.cellAt(player.x + d.dx, player.y + d.dy);
+    placePlayer(true);
+    await sleep(420);
+  }
+  renderProgram();
+  if (player === maze.goal) {
+    document.getElementById("cmdCount").textContent = program.length;
+    msgEl.textContent = "Hotovo!";
+    await sleep(200);
+    winEl.classList.remove("hidden");
+  } else {
+    msgEl.textContent = "Sonic sa zastavil, ale smaragd nenašiel. Pridaj príkazy.";
+  }
+  running = false;
+}
+
+// ---------- UI ----------
+document.querySelectorAll(".pad button").forEach(b => {
+  b.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    if (running) return;
+    if (program.length >= 30) return;
+    program.push(b.dataset.dir);
+    renderProgram();
+  });
+});
+document.addEventListener("keydown", e => {
+  const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+  if (map[e.key]) {
+    e.preventDefault();
+    if (!running && program.length < 30) { program.push(map[e.key]); renderProgram(); }
+  } else if (e.key === "Backspace") {
+    e.preventDefault();
+    if (!running) { program.pop(); renderProgram(); }
+  } else if (e.key === "Enter") {
+    // Enter = Štart. preventDefault, aby nestlačil tlačidlo, ktoré má náhodou fokus.
+    e.preventDefault();
+    if (!winEl.classList.contains("hidden")) newGame();
+    else run();
+  }
+});
+// Po kliknutí tlačidlo pustí fokus – inak by ho Enter/medzerník stlačili znova.
+document.querySelectorAll("button").forEach(b => b.addEventListener("click", () => b.blur()));
+document.getElementById("undo").addEventListener("click", () => { if (!running) { program.pop(); renderProgram(); } });
+document.getElementById("clear").addEventListener("click", () => { if (!running) { program = []; renderProgram(); reset(); } });
+document.getElementById("run").addEventListener("click", run);
+document.getElementById("newMaze").addEventListener("click", newGame);
+document.getElementById("winNext").addEventListener("click", newGame);
+
+function syncLevelUI() {
+  levelBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.level) === level));
+}
+levelBtns.forEach(b => b.addEventListener("click", () => {
+  level = Number(b.dataset.level);
+  localStorage.setItem("prog.level", level);
+  syncLevelUI();
+  newGame();
+}));
+
+syncLevelUI();
+newGame();

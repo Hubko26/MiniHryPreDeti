@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Obrázkové sudoku</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <style>
+    .hintTxt { color: #456; text-align: center; }
+    #boardWrap { position: relative; }
+    .board {
+      display: grid; gap: 3px;
+      background: #2b3a67; padding: 4px; border-radius: 12px;
+      width: min(92vw, 62vh, 520px); aspect-ratio: 1 / 1;
+      box-shadow: 0 6px 18px rgba(0,0,0,.2);
+    }
+    .cell {
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: clamp(1.6rem, 8vw, 3rem); cursor: pointer; border-radius: 4px;
+    }
+    .cell.given { background: #eef2f8; cursor: default; }
+    .cell.conflict { background: #ffc9c9; }
+    .cell.sel { outline: 3px solid #ffd33d; outline-offset: -3px; }
+    /* hrubšie hranice boxov – nastavené z JS cez triedy */
+    .cell.bR { margin-right: 4px; }
+    .cell.bB { margin-bottom: 4px; }
+    .palette { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .palette button { width: 64px; height: 64px; font-size: 2rem; border-radius: 14px; padding: 0; }
+    .palette button.active { background: #ffd33d; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧩 Obrázkové sudoku</h1>
+    <div class="controls">
+      <span>Obtiažnosť:</span>
+      <div class="levels" id="levels">
+        <button data-level="1">1</button>
+        <button data-level="2">2</button>
+        <button data-level="3">3</button>
+        <button data-level="4">4</button>
+      </div>
+      <button id="newGame">Nové</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hintTxt">V každom riadku, stĺpci a rámčeku musí byť každý obrázok len raz.</div>
+    <div id="boardWrap">
+      <div class="board" id="board"></div>
+      <div id="win" class="overlay hidden">
+        <div class="win-box">
+          <div class="big">🎉 Výborne!</div>
+          <div>Sudoku vyriešené!</div>
+          <button id="winNext" class="primary">Ďalšie</button>
+        </div>
+      </div>
+    </div>
+    <div class="palette" id="palette"></div>
+  </main>
+
+  <footer>Vyber obrázok dole, potom ťukni do políčka. · <a href="../">← Hry</a></footer>
+  <script src="game.js"></script>
+</body>
+</html>

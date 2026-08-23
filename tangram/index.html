@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Tangram</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <style>
+    #wrap { position: relative; width: min(96vw, 900px); }
+    #canvas {
+      width: 100%; display: block; aspect-ratio: 16 / 11;
+      background: #fffbe6; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.2);
+      touch-action: none;
+    }
+    .target { fill: #c8d0dc; stroke: none; }
+    .target.colored { fill-opacity: .35; stroke: #2b3a67; stroke-width: .04; stroke-dasharray: .15 .1; }
+    .piece { stroke: #123; stroke-width: .06; stroke-linejoin: round; cursor: grab; }
+    .piece.placed { stroke: #fff; stroke-width: .08; cursor: default; }
+    .piece.sel { filter: drop-shadow(0 0 .15px #ffd33d); }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .status { font-size: 1.1rem; color: #345; min-height: 1.4em; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔷 Tangram</h1>
+    <div class="controls">
+      <span>Režim:</span>
+      <div class="levels" id="levels">
+        <button data-level="1" title="farebná predloha">1</button>
+        <button data-level="2" title="iba tieň">2</button>
+        <button data-level="3" title="voľná hra">3</button>
+      </div>
+      <button id="newGame">Ďalší obrázok</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="status" id="status"></div>
+    <div id="wrap">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 11">
+        <g id="targets"></g>
+        <g id="pieces"></g>
+      </svg>
+      <div id="win" class="overlay hidden">
+        <div class="win-box">
+          <div class="big" id="winIco">🎉</div>
+          <div id="winTxt"></div>
+          <button id="winNext" class="primary">Ďalší obrázok</button>
+        </div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="rotL">⟲ Otoč</button>
+      <button id="rotR">⟳ Otoč</button>
+      <button id="flip">↔ Prevráť</button>
+      <button id="scatter">🔀 Rozhádž</button>
+    </div>
+  </main>
+
+  <footer>Ťahaj dieliky na tieň. Ťuknutie na dielik = otočenie. · <a href="../">← Hry</a></footer>
+  <script src="game.js"></script>
+</body>
+</html>

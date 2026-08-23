@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Spoj bodky</title>
+  <link rel="stylesheet" href="../shared/common.css">
+  <style>
+    #wrap { position: relative; width: min(92vw, 68vh, 600px); aspect-ratio: 1 / 1; }
+    #canvas {
+      width: 100%; height: 100%; display: block;
+      background: #fff; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.2);
+    }
+    .dot { cursor: pointer; }
+    .dot circle { fill: #fff; stroke: #2b3a67; stroke-width: 3; }
+    .dot text { font-size: 14px; font-weight: bold; fill: #2b3a67; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .dot.next circle { fill: #ffd33d; }
+    .dot.done circle { fill: #40c057; stroke: #2f9e44; }
+    .dot.done text { fill: #fff; }
+    .dot.wrong circle { fill: #ff6b6b; }
+    #lines { stroke: #2f7cff; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .status { font-size: 1.2rem; font-weight: 600; min-height: 1.5em; color: #345; }
+    @media print {
+      header, footer, .status, .overlay { display: none !important; }
+      body { background: #fff; }
+      #wrap { width: 17cm; }
+      #canvas { box-shadow: none; }
+      #lines { display: none; }
+      .dot circle { fill: #fff !important; stroke: #000; }
+      .dot text { fill: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔢 Spoj bodky</h1>
+    <div class="controls">
+      <span>Obtiažnosť:</span>
+      <div class="levels" id="levels">
+        <button data-level="1">1</button>
+        <button data-level="2">2</button>
+        <button data-level="3">3</button>
+      </div>
+      <button id="newGame">Nový obrázok</button>
+      <button id="print">🖨 Tlač</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="status" id="status">Ťukni na bodku číslo 1.</div>
+    <div id="wrap">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+        <path id="lines" d=""></path>
+        <g id="dots"></g>
+      </svg>
+      <div id="win" class="overlay hidden">
+        <div class="win-box">
+          <div class="big" id="winIco">🎉</div>
+          <div id="winTxt">Je to …!</div>
+          <button id="winNext" class="primary">Ďalší obrázok</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>Spájaj bodky po poradí čísel. · <a href="../">← Hry</a></footer>
+  <script src="game.js"></script>
+</body>
+</html>
