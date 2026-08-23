@@ -48,7 +48,15 @@ Quiz.mount({
   },
   onRound(level) {
     const pair = Quiz.pick(PAIRS);
-    const others = Quiz.sample(PAIRS.filter(p => p !== pair && p[1] !== pair[1] && p[1] !== pair[0]), OPTS[level] - 1);
+    // distraktory = druhé prvky iných párov, každé emoji najviac raz
+    // (☀️ je pár k 🧢 aj 🌻 – bez deduplikácie by boli dve rovnaké karty)
+    const seen = new Set([pair[0], pair[1]]);
+    const candidates = Quiz.shuffle(PAIRS).filter(p => {
+      if (p === pair || seen.has(p[1])) return false;
+      seen.add(p[1]);
+      return true;
+    });
+    const others = candidates.slice(0, OPTS[level] - 1);
     const name = nameOf(pair[0]);
     const question = name
       ? t({

@@ -1,0 +1,13 @@
+{
+  "name": "mini-hry-pre-deti",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Logické a kreatívne hry pre deti – čisté HTML/JS, bez buildu.",
+  "scripts": {
+    "test": "node --test",
+    "bump": "python tools/bump-version.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -37,7 +37,16 @@ class Element {
     if (k === "class") { this.classList = new ClassList(this); String(v).split(/\s+/).filter(Boolean).forEach(c => this.classList.add(c)); }
     if (k.startsWith("data-")) this.dataset[k.slice(5).replace(/-(\w)/g, (_, c) => c.toUpperCase())] = String(v);
   }
-  getAttribute(k) { return k === "id" ? (this.id ?? null) : (this.attributes[k] ?? null); }
+  getAttribute(k) {
+    if (k === "id") return this.id ?? null;
+    if (k in this.attributes) return this.attributes[k];
+    // data-* nastavené cez el.dataset.x = ... (bez setAttribute) – ako v prehliadači
+    if (k.startsWith("data-")) {
+      const v = this.dataset[k.slice(5).replace(/-(\w)/g, (_, c) => c.toUpperCase())];
+      return v === undefined ? null : String(v);
+    }
+    return null;
+  }
   removeAttribute(k) { delete this.attributes[k]; }
   get className() { return this.classList.value; }
   set className(v) { this.classList = new ClassList(this); String(v).split(/\s+/).filter(Boolean).forEach(c => this.classList.add(c)); }
@@ -67,7 +76,8 @@ class Element {
 
   // --- obsah ---
   get textContent() {
-    return this.children.length ? this.children.map(c => c.textContent).join("") : this._text;
+    // vlastný text + text potomkov (zmiešaný obsah ako `slovo <button>🔊</button>`)
+    return this._text + this.children.map(c => c.textContent).join("");
   }
   set textContent(v) { this.children = []; this._text = String(v ?? ""); }
   get innerHTML() { return this._html ?? this.children.map(c => c.outerHTML).join(""); }

@@ -14,11 +14,11 @@ function read(rel) {
 }
 
 // `const X = ...` na najvyššej úrovni skriptu nie je viditeľné cez ctx.X,
-// preto ho pre potreby testov prepíšeme na `var`.
+// preto ho pre potreby testov prepíšeme na `var`. Deklarácie `function X()`
+// sú v kontexte viditeľné samy od seba a musia ostať (hoisting – hra ich
+// môže volať ešte pred definíciou, napr. bodky/game.js).
 function toVar(src) {
-  return src
-    .replace(/^(?:const|let) (\w+)(?= *[=,;])/gm, "var $1")
-    .replace(/^function (\w+)\(/gm, "var $1 = function(");
+  return src.replace(/^(?:const|let) (\w+)(?= *[=,;])/gm, "var $1");
 }
 
 // Zoznam <script src> a <link href> z index.html hry (bez ?v=hash).
