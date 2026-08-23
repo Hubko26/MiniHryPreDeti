@@ -32,7 +32,7 @@
 </head>
 <body>
   <div class="wrap">
-    <a class="back" href="/">← Rozcestník</a>
+    <a class="back" href="/" id="back" hidden>← Rozcestník</a>
     <h1>🎮 Hry pre deti</h1>
 
     <h2>Logické</h2>
@@ -138,5 +138,13 @@
       </a>
     </div>
   </div>
+  <script>
+    // Odkaz na domáci rozcestník má zmysel len na lokálnom serveri,
+    // nie na verejnej stránke (GitHub Pages).
+    if (location.pathname === "/" || location.hostname === "localhost" ||
+        /^\d+\.\d+\.\d+\.\d+$/.test(location.hostname)) {
+      document.getElementById("back").hidden = false;
+    }
+  </script>
 </body>
 </html>
