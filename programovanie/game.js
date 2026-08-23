@@ -53,13 +53,15 @@ function applyI18n() {
   document.getElementById("backLink").textContent = T("backToGames");
 }
 
-// maxPath: maximálna dĺžka najkratšej cesty (aby program nebol pridlhý)
+// minPath/maxPath: dĺžka najkratšej cesty (aby program nebol pridlhý ani triviálny)
+// minTurns: najmenší počet zmien smeru na najkratšej ceste – od levelu 2
+//           nikdy nie rovná čiara, treba aspoň raz zabočiť.
 const LEVELS = {
-  1: { size: 3, branch: 0.2, braid: 0.1, maxPath: 3 },
-  2: { size: 4, branch: 0.3, braid: 0.3, maxPath: 5 },
-  3: { size: 5, branch: 0.4, braid: 0.2, maxPath: 7 },
-  4: { size: 6, branch: 0.5, braid: 0.2, maxPath: 10 },
-  5: { size: 7, branch: 0.6, braid: 0.1, maxPath: 14 },
+  1: { size: 3, branch: 0.2, braid: 0.1, minPath: 2, maxPath: 3, minTurns: 0 },
+  2: { size: 4, branch: 0.3, braid: 0.3, minPath: 3, maxPath: 5, minTurns: 1 },
+  3: { size: 5, branch: 0.4, braid: 0.2, minPath: 4, maxPath: 7, minTurns: 2 },
+  4: { size: 6, branch: 0.5, braid: 0.2, minPath: 6, maxPath: 10, minTurns: 3 },
+  5: { size: 7, branch: 0.6, braid: 0.1, minPath: 8, maxPath: 14, minTurns: 4 },
 };
 const ARROWS = { up: "▲", down: "▼", left: "◀", right: "▶" };
 const PAD = 10, W = 480;
@@ -79,13 +81,24 @@ function center(c) {
 }
 
 // Generuj, kým najkratšia cesta nie je primerane dlhá.
+function countTurns(path) {
+  let turns = 0;
+  for (let i = 1; i < path.length; i++) if (path[i] !== path[i - 1]) turns++;
+  return turns;
+}
+
+// Generuje, kým cesta nespĺňa dĺžku aj počet zákrut. Pri neúspechu vráti
+// najlepší pokus (najviac zákrut), nikdy nie horší než rovná čiara, ak sa dá.
 function makeMaze(cfg) {
-  for (let i = 0; i < 50; i++) {
+  let best = null, bestTurns = -1;
+  for (let i = 0; i < 300; i++) {
     const m = MazeGen.generate(cfg);
-    const len = MazeGen.solve(m, m.start, m.goal).length;
-    if (len <= cfg.maxPath && len >= 2) return m;
+    const path = MazeGen.solve(m, m.start, m.goal);
+    const len = path.length, turns = countTurns(path);
+    if (len >= cfg.minPath && len <= cfg.maxPath && turns >= cfg.minTurns) return m;
+    if (len >= 2 && len <= cfg.maxPath && turns > bestTurns) { best = m; bestTurns = turns; }
   }
-  return MazeGen.generate(cfg);
+  return best || MazeGen.generate(cfg);
 }
 
 function render() {
