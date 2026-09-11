@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Spoj štyri</title>
+  <link rel="stylesheet" href="../shared/common.css?v=0567bb24">
+  <link rel="stylesheet" href="../shared/duel.css?v=95bb0205">
+  <style>
+    :root { --cols: 7; --rows: 6; --bw: min(94vw, 62vh, 520px); --cell: calc(var(--bw) / var(--cols)); }
+    body { background: linear-gradient(180deg, #d9e8ff 0%, #f4f8ff 100%); }
+    .board {
+      display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); width: var(--bw);
+      background: #2b5fd9; border-radius: 12px; padding: calc(var(--cell) * .08); box-shadow: 0 6px 18px rgba(0,0,0,.3);
+      touch-action: manipulation;
+    }
+    .cell { width: var(--cell); height: var(--cell); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .disc { width: 78%; height: 78%; border-radius: 50%; background: #dfe8fb; box-shadow: inset 0 3px 6px rgba(0,0,0,.35); transition: background .15s; }
+    .disc.p1 { background: #ff4d4d; box-shadow: inset 0 -5px 0 rgba(0,0,0,.2); }
+    .disc.p2 { background: #ffd43b; box-shadow: inset 0 -5px 0 rgba(0,0,0,.2); }
+    .disc.win { outline: 4px solid #fff; animation: bounce .6s infinite; }
+    .disc.last { box-shadow: inset 0 -5px 0 rgba(0,0,0,.2), 0 0 0 3px #fff; }
+    .board.mine .cell:hover .disc:not(.p1):not(.p2) { background: #fff7c2; }
+    .legend { display: flex; gap: 18px; font-weight: 700; color: #345; }
+    .legend .d { display: inline-block; width: 18px; height: 18px; border-radius: 50%; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">🔴 Spoj štyri</h1>
+    <div class="controls"><button id="btnBack" class="hidden">↩ Nová hra</button></div>
+  </header>
+  <main>
+    <section id="lobby" class="lobby"></section>
+    <section id="game" class="game hidden">
+      <div class="status" id="status"></div>
+      <div class="legend"><span><span class="d" style="background:#ff4d4d"></span> <span id="lblMe"></span></span><span><span class="d" style="background:#ffd43b"></span> <span id="lblOpp"></span></span></div>
+      <div class="board" id="board"></div>
+      <div id="win" class="overlay hidden">
+        <div class="win-box"><div class="big" id="winIco">🎉</div><div id="winTxt"></div><button id="winBtn" class="primary">Nová hra</button></div>
+      </div>
+    </section>
+  </main>
+  <footer><span id="footTxt"></span> · <a href="../" id="backLink">← Hry</a></footer>
+  <script src="../shared/i18n.js?v=a99f3957"></script>
+  <script src="../vendor/peerjs.min.js?v=7e60515a"></script>
+  <script src="../shared/net.js?v=b4ca4833"></script>
+  <script src="../shared/duel.js?v=a4ede23e"></script>
+  <script src="game.js?v=433e3cf1"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Quoridor – doska 9×9, steny v medzerách medzi políčkami. */
+:root {
+  --bw: min(92vw, 62vh, 520px);
+  --gap: calc(var(--bw) * 0.03);
+  --cell: calc((var(--bw) - 8 * var(--gap)) / 9);
+  --step: calc(var(--cell) + var(--gap));
+  --wood: #e9d3a3;
+  --wood2: #c9ad74;
+  --wall: #7a4a1e;
+  --p1: #2f7cff;
+  --p2: #ff5a5a;
+}
+body { background: linear-gradient(180deg, #f3e2c4 0%, #fff7e8 100%); }
+main { gap: 10px; }
+
+/* ---- hra ---- */
+.wallsrow { display: flex; justify-content: space-between; width: var(--bw); font-weight: 700; color: #456; }
+.wl { display: flex; align-items: center; gap: 6px; }
+.wallsrow .pawn { position: static; width: 22px; height: 22px; }
+.board {
+  position: relative; width: var(--bw); height: var(--bw);
+  background: var(--wood2); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  touch-action: manipulation;
+}
+.cell {
+  position: absolute; left: calc(var(--x) * var(--step)); top: calc(var(--y) * var(--step));
+  width: var(--cell); height: var(--cell); background: var(--wood); border-radius: 3px;
+}
+.cell.goal-me { box-shadow: inset 0 0 0 2px rgba(47,124,255,.35); }
+.cell.can { cursor: pointer; background: #f8ecc8; }
+.cell.can::after {
+  content: ""; position: absolute; inset: 30%; border-radius: 50%; background: rgba(47,124,255,.35);
+}
+.cell.can:hover { background: #fff3b0; }
+/* wslot = sloty na steny – neviditeľné klikacie plochy v medzerách */
+.wslot { position: absolute; cursor: pointer; z-index: 3; }
+.wslot.h { left: calc(var(--x) * var(--step)); top: calc(var(--y) * var(--step) + var(--cell) * .8); width: calc(2 * var(--cell) + var(--gap)); height: calc(var(--gap) + var(--cell) * .4); }
+.wslot.v { left: calc(var(--x) * var(--step) + var(--cell) * .8); top: calc(var(--y) * var(--step)); width: calc(var(--gap) + var(--cell) * .4); height: calc(2 * var(--cell) + var(--gap)); }
+.wall {
+  position: absolute; background: var(--wall); border-radius: 3px; z-index: 2; pointer-events: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,.4);
+}
+.wall.h { left: calc(var(--x) * var(--step)); top: calc(var(--y) * var(--step) + var(--cell)); width: calc(2 * var(--cell) + var(--gap)); height: var(--gap); }
+.wall.v { left: calc(var(--x) * var(--step) + var(--cell)); top: calc(var(--y) * var(--step)); width: var(--gap); height: calc(2 * var(--cell) + var(--gap)); }
+.wall.preview { opacity: .45; background: var(--p1); }
+.wall.pending { opacity: .7; background: var(--p1); animation: blink 1s infinite; }
+.wall.last { outline: 2px solid #ffd33d; }
+@keyframes blink { 50% { opacity: .35; } }
+.pawn {
+  position: absolute; left: calc(var(--x) * var(--step) + var(--cell) * .15); top: calc(var(--y) * var(--step) + var(--cell) * .15);
+  width: calc(var(--cell) * .7); height: calc(var(--cell) * .7); border-radius: 50%; z-index: 4; pointer-events: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,.4), inset 0 -4px 0 rgba(0,0,0,.2);
+  transition: left .25s, top .25s;
+}
+.pawn.p1 { background: var(--p1); }
+.pawn.p2 { background: var(--p2); }

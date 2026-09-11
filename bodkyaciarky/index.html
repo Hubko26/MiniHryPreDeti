@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Bodky a čiarky</title>
+  <link rel="stylesheet" href="../shared/common.css?v=0567bb24">
+  <link rel="stylesheet" href="../shared/duel.css?v=95bb0205">
+  <style>
+    body { background: linear-gradient(180deg, #fff3d6 0%, #fffaf0 100%); }
+    #board { width: min(94vw, 62vh, 520px); display: block; background: #fff; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.2); touch-action: manipulation; }
+    .dot { fill: #234; }
+    .line { stroke: #dfe3ea; stroke-width: .12; stroke-linecap: round; cursor: pointer; }
+    .line.hit { stroke: transparent; stroke-width: .5; cursor: pointer; }
+    .line.p1 { stroke: #e8453c; stroke-width: .16; }
+    .line.p2 { stroke: #2f7cff; stroke-width: .16; }
+    .line.last { stroke-width: .22; }
+    #board.mine .line.hit:hover + .line:not(.p1):not(.p2) { stroke: #ffd33d; }
+    .box { fill: none; opacity: .35; }
+    .box.p1 { fill: #e8453c; }
+    .box.p2 { fill: #2f7cff; }
+    .boxt { font-size: .6px; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+    .score { font-weight: 800; font-size: 1.2rem; gap: 24px; }
+    .score .p1 { color: #e8453c; }
+    .score .p2 { color: #2f7cff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">🔲 Bodky a čiarky</h1>
+    <div class="controls"><button id="btnBack" class="hidden">↩ Nová hra</button></div>
+  </header>
+  <main>
+    <section id="lobby" class="lobby"></section>
+    <section id="game" class="game hidden">
+      <div class="status" id="status"></div>
+      <div class="score"><span class="p1"><span id="lblP1"></span>: <span id="scP1">0</span></span><span class="p2"><span id="lblP2"></span>: <span id="scP2">0</span></span></div>
+      <svg id="board" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="hint" id="hint"></div>
+      <div id="win" class="overlay hidden">
+        <div class="win-box"><div class="big" id="winIco">🎉</div><div id="winTxt"></div><button id="winBtn" class="primary">Nová hra</button></div>
+      </div>
+    </section>
+  </main>
+  <footer><span id="footTxt"></span> · <a href="../" id="backLink">← Hry</a></footer>
+  <script src="../shared/i18n.js?v=a99f3957"></script>
+  <script src="../vendor/peerjs.min.js?v=7e60515a"></script>
+  <script src="../shared/net.js?v=b4ca4833"></script>
+  <script src="../shared/duel.js?v=a4ede23e"></script>
+  <script src="game.js?v=b14354b7"></script>
+</body>
+</html>

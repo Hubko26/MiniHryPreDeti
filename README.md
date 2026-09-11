@@ -61,6 +61,12 @@ Vypíše adresu v LAN (`http://<IP>:5173`), ktorú otvorí druhý hráč.
 | Hra | Priečinok | Popis |
 |---|---|---|
 | ⚓ Lodičky | `lodicky/` | Lode ako ťahateľné tvary (10 lodí, 34 políčok), medzi loďami vždy voda; po sieti (kód miestnosti) alebo proti počítaču |
+| 🧱 Quoridor | `quoridor/` | Doska 9×9, 10 stien, preskok súpera; stena nesmie zavrieť cestu; bot alebo po sieti |
+| 🔴 Spoj štyri | `spojstyri/` | 7×6, štyri v rade; bot = minimax (hĺbka 5) |
+| ⬡ Hex | `hex/` | 11×11 šesťuholníkov, spoj svoje okraje; bot podľa „odporu" najkratšej cesty |
+| 🔲 Bodky a čiarky | `bodkyaciarky/` | 5×5 štvorcov, uzavretý štvorec = ťah znova; bot neotvára reťaze |
+| 🪢 Obesenec | `obesenec/` | 6 kôl, striedavo zadávaš a hádaš; slovo neopúšťa zariadenie zadávajúceho |
+| 🟩 Wordle súboj | `wordle/` | Obaja hádajú to isté slovo, súperovi vidíš len farby; slová SK/CZ/EN bez diakritiky |
 
 ## Štruktúra
 
@@ -74,6 +80,8 @@ shared/
   sprites.js        SVG kresby postavičky a smaragdu
   net.js            hra pre dvoch po sieti cez kód miestnosti: LAN (WebSocket na
                     server.mjs) alebo PeerJS – prevzaté zo Zvieracej arény
+  duel.js, duel.css kostra hier pre dvoch: lobby (bot / kód miestnosti), správy
+                    súperovi alebo botovi rovnakým protokolom, prekryvná výhra
   common.css        spoločný vzhľad
 vendor/peerjs.min.js  WebRTC knižnica pre kód miestnosti
 server.mjs          lokálny server: statika + WebSocket relay (párovanie hráčov)

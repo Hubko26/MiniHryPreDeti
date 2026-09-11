@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Wordle súboj</title>
+  <link rel="stylesheet" href="../shared/common.css?v=0567bb24">
+  <link rel="stylesheet" href="../shared/duel.css?v=95bb0205">
+  <style>
+    body { background: linear-gradient(180deg, #e6f4ea 0%, #f7fbf8 100%); }
+    .arena { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+    .side { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .side .lbl { font-weight: 800; color: #345; text-transform: uppercase; letter-spacing: .04em; font-size: .9rem; }
+    .grid { display: grid; grid-template-rows: repeat(6, auto); gap: 5px; }
+    .row { display: grid; grid-template-columns: repeat(5, var(--tile)); gap: 5px; }
+    .mine { --tile: clamp(40px, 11vw, 56px); }
+    .theirs { --tile: clamp(22px, 6vw, 32px); }
+    .tile {
+      width: var(--tile); height: var(--tile); border: 2px solid #bcc; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(var(--tile) * .55);
+      text-transform: uppercase; background: #fff; color: #123;
+    }
+    .tile.g { background: #4caf50; border-color: #4caf50; color: #fff; }
+    .tile.y { background: #e6b800; border-color: #e6b800; color: #fff; }
+    .tile.b { background: #8a959e; border-color: #8a959e; color: #fff; }
+    .tile.cur { border-color: #345; }
+    .row.shake { animation: shake .3s; }
+    .kbd { display: flex; flex-direction: column; gap: 6px; align-items: center; width: min(98vw, 560px); }
+    .kbd .kr { display: flex; gap: 5px; }
+    .kbd button { min-width: 30px; height: 46px; padding: 0 8px; font-size: 1rem; font-weight: 700; }
+    .kbd button.wide { min-width: 58px; font-size: .85rem; }
+    .kbd button.g { background: #4caf50; color: #fff; }
+    .kbd button.y { background: #e6b800; color: #fff; }
+    .kbd button.b { background: #8a959e; color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">🟩 Wordle súboj</h1>
+    <div class="controls"><button id="btnBack" class="hidden">↩ Nová hra</button></div>
+  </header>
+  <main>
+    <section id="lobby" class="lobby"></section>
+    <section id="game" class="game hidden">
+      <div class="status" id="status"></div>
+      <div class="arena">
+        <div class="side mine"><div class="lbl" id="lblMe"></div><div class="grid" id="gridMe"></div></div>
+        <div class="side theirs"><div class="lbl" id="lblOpp"></div><div class="grid" id="gridOpp"></div></div>
+      </div>
+      <div class="kbd" id="kbd"></div>
+      <div class="hint" id="hint"></div>
+      <div id="win" class="overlay hidden">
+        <div class="win-box"><div class="big" id="winIco">🎉</div><div id="winTxt"></div><button id="winBtn" class="primary">Nová hra</button></div>
+      </div>
+    </section>
+  </main>
+  <footer><span id="footTxt"></span> · <a href="../" id="backLink">← Hry</a></footer>
+  <script src="../shared/i18n.js?v=a99f3957"></script>
+  <script src="../vendor/peerjs.min.js?v=7e60515a"></script>
+  <script src="../shared/net.js?v=b4ca4833"></script>
+  <script src="../shared/duel.js?v=a4ede23e"></script>
+  <script src="words.js?v=f41c432b"></script>
+  <script src="game.js?v=8175dc5d"></script>
+</body>
+</html>

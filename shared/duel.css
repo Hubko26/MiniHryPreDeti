@@ -1,0 +1,24 @@
+/* Spoločný vzhľad lobby pre hry pre dvoch (shared/duel.js). */
+.hidden { display: none !important; }
+.lobby { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(94vw, 560px); }
+.lobby .intro { text-align: center; font-size: 1.1rem; color: #345; font-weight: 600; }
+.lobby .rules { text-align: center; font-size: .95rem; color: #567; line-height: 1.45; }
+.modes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.big-btn { font-size: 1.25rem; padding: 14px 20px; }
+.netbox { background: rgba(255,255,255,.8); border-radius: 16px; padding: 14px 18px; text-align: center; width: 100%; }
+.netmsg { font-size: 1.05rem; color: #234; min-height: 1.4em; }
+.neturls { font-size: .9rem; color: #567; margin-top: 4px; word-break: break-all; }
+.peercode { font-size: 2.4rem; font-weight: 800; letter-spacing: .2em; color: #1a4fb0; min-height: 1.2em; }
+.peersetup { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 8px; }
+.joinrow { display: flex; gap: 8px; }
+.joinrow input {
+  font-size: 1.4rem; width: 6em; text-align: center; letter-spacing: .15em;
+  border: 2px solid #9bc; border-radius: 10px; padding: 6px; font-family: inherit;
+}
+.game { display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; width: 100%; }
+.status { font-size: 1.15rem; font-weight: 600; color: #234; text-align: center; min-height: 1.5em; }
+.status.mine { color: #1a7f37; }
+.hint { font-size: .95rem; color: #567; text-align: center; min-height: 1.4em; width: min(94vw, 560px); }
+.hint.warn { color: #c33; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+.overlay { position: fixed; }

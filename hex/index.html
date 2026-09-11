@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Hex</title>
+  <link rel="stylesheet" href="../shared/common.css?v=0567bb24">
+  <link rel="stylesheet" href="../shared/duel.css?v=95bb0205">
+  <style>
+    body { background: linear-gradient(180deg, #efe6d8 0%, #fbf7f0 100%); }
+    #board { width: min(96vw, 760px); display: block; touch-action: manipulation; }
+    .hex { fill: #f6efe0; stroke: #7a6a50; stroke-width: .06; cursor: pointer; }
+    .hex.p1 { fill: #e8453c; }
+    .hex.p2 { fill: #2f7cff; }
+    .hex.last { stroke: #ffd33d; stroke-width: .14; }
+    .hex.win { stroke: #fff; stroke-width: .16; }
+    #board.mine .hex:not(.p1):not(.p2):hover { fill: #fff3b0; }
+    .edge { fill: none; stroke-width: .28; stroke-linecap: round; opacity: .85; }
+    .edge.p1 { stroke: #e8453c; }
+    .edge.p2 { stroke: #2f7cff; }
+    .legend { display: flex; gap: 18px; font-weight: 700; color: #345; flex-wrap: wrap; justify-content: center; }
+    .legend .d { display: inline-block; width: 18px; height: 18px; border-radius: 4px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">⬡ Hex</h1>
+    <div class="controls"><button id="btnBack" class="hidden">↩ Nová hra</button></div>
+  </header>
+  <main>
+    <section id="lobby" class="lobby"></section>
+    <section id="game" class="game hidden">
+      <div class="status" id="status"></div>
+      <div class="legend"><span><span class="d" style="background:#e8453c"></span> <span id="lblP1"></span></span><span><span class="d" style="background:#2f7cff"></span> <span id="lblP2"></span></span></div>
+      <svg id="board" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="win" class="overlay hidden">
+        <div class="win-box"><div class="big" id="winIco">🎉</div><div id="winTxt"></div><button id="winBtn" class="primary">Nová hra</button></div>
+      </div>
+    </section>
+  </main>
+  <footer><span id="footTxt"></span> · <a href="../" id="backLink">← Hry</a></footer>
+  <script src="../shared/i18n.js?v=a99f3957"></script>
+  <script src="../vendor/peerjs.min.js?v=7e60515a"></script>
+  <script src="../shared/net.js?v=b4ca4833"></script>
+  <script src="../shared/duel.js?v=a4ede23e"></script>
+  <script src="game.js?v=6a688a61"></script>
+</body>
+</html>

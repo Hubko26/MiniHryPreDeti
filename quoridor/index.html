@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Quoridor</title>
+  <link rel="stylesheet" href="../shared/common.css?v=0567bb24">
+  <link rel="stylesheet" href="../shared/duel.css?v=95bb0205">
+  <link rel="stylesheet" href="style.css?v=b1950458">
+</head>
+<body>
+  <header>
+    <h1 id="title">🧱 Quoridor</h1>
+    <div class="controls">
+      <button id="btnBack" class="hidden">↩ Nová hra</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="lobby" class="lobby"></section>
+
+    <section id="game" class="game hidden">
+      <div class="status" id="status"></div>
+      <div class="wallsrow">
+        <span class="wl"><span class="pawn p2"></span> <span id="oppWalls">10</span> 🧱</span>
+        <span class="wl"><span class="pawn p1"></span> <span id="myWalls">10</span> 🧱</span>
+      </div>
+      <div class="board" id="board">
+        <div id="cells"></div>
+        <div id="slots"></div>
+        <div id="walls"></div>
+        <div id="pawns"></div>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div id="win" class="overlay hidden">
+        <div class="win-box">
+          <div class="big" id="winIco">🎉</div>
+          <div id="winTxt"></div>
+          <button id="winBtn" class="primary">Nová hra</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span id="footTxt"></span> · <a href="../" id="backLink">← Hry</a></footer>
+  <script src="../shared/i18n.js?v=a99f3957"></script>
+  <script src="../vendor/peerjs.min.js?v=7e60515a"></script>
+  <script src="../shared/net.js?v=b4ca4833"></script>
+  <script src="../shared/duel.js?v=a4ede23e"></script>
+  <script src="game.js?v=2ca9904b"></script>
+</body>
+</html>
