@@ -5,6 +5,7 @@
   "description": "Logické a kreatívne hry pre deti – čisté HTML/JS, bez buildu.",
   "scripts": {
     "test": "node --test",
+    "start": "node server.mjs",
     "bump": "python tools/bump-version.py"
   },
   "engines": {

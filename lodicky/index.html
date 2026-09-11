@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Lodičky</title>
+  <link rel="stylesheet" href="../shared/common.css?v=0567bb24">
+  <link rel="stylesheet" href="style.css?v=f7d7978b">
+</head>
+<body>
+  <header>
+    <h1 id="title">⚓ Lodičky</h1>
+    <div class="controls">
+      <button id="btnBack" class="hidden">↩ Nová hra</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Výber režimu -->
+    <section id="lobby" class="lobby">
+      <div class="intro" id="intro"></div>
+      <div class="modes">
+        <button id="btnBot" class="primary big-btn">🤖 <span id="tBot">Proti počítaču</span></button>
+        <button id="btnNet" class="primary big-btn">🌐 <span id="tNet">Hrať po sieti</span></button>
+      </div>
+      <div id="netBox" class="netbox hidden">
+        <div id="netMsg" class="netmsg"></div>
+        <div id="netUrls" class="neturls"></div>
+        <div id="peerCode" class="peercode"></div>
+        <div id="peerSetup" class="peersetup hidden">
+          <button id="btnHost" class="primary">🏠 <span id="tHost">Založiť hru</span></button>
+          <div class="joinrow">
+            <input id="peerCodeInput" inputmode="numeric" maxlength="6" placeholder="1234">
+            <button id="btnJoin">🔗 <span id="tJoin">Pripojiť sa</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hra -->
+    <section id="game" class="game hidden">
+      <div class="status" id="status"></div>
+      <div class="boards">
+        <div class="boardwrap" id="myWrap">
+          <div class="bt" id="tMine">Moje lode</div>
+          <div class="cols" id="myCols"></div>
+          <div class="rg">
+            <div class="rows" id="myRows"></div>
+            <div class="board" id="myBoard">
+              <div class="grid" id="myGrid"></div>
+              <div class="ships" id="myShips"></div>
+              <div class="marks" id="myMarks"></div>
+            </div>
+          </div>
+        </div>
+        <div class="boardwrap hidden" id="oppWrap">
+          <div class="bt" id="tOpp">Lode súpera</div>
+          <div class="cols" id="oppCols"></div>
+          <div class="rg">
+            <div class="rows" id="oppRows"></div>
+            <div class="board enemy" id="oppBoard">
+              <div class="grid" id="oppGrid"></div>
+              <div class="ships" id="oppShips"></div>
+              <div class="marks" id="oppMarks"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="placePanel" class="placepanel">
+        <div class="tray" id="tray"></div>
+        <div class="actions">
+          <button id="btnRandom">🎲 <span id="tRandom">Náhodne</span></button>
+          <button id="btnReady" class="primary" disabled>✅ <span id="tReady">Hotovo</span></button>
+        </div>
+        <div class="hint" id="placeHint"></div>
+      </div>
+      <div id="win" class="overlay hidden">
+        <div class="win-box">
+          <div class="big" id="winIco">🎉</div>
+          <div id="winTxt"></div>
+          <button id="winBtn" class="primary">Nová hra</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span id="footTxt"></span> · <a href="../" id="backLink">← Hry</a></footer>
+  <script src="../shared/i18n.js?v=a99f3957"></script>
+  <script src="../vendor/peerjs.min.js?v=7e60515a"></script>
+  <script src="../shared/net.js?v=b4ca4833"></script>
+  <script src="game.js?v=cf37ba60"></script>
+</body>
+</html>

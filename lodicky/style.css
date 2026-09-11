@@ -1,0 +1,97 @@
+/* Lodičky – dve mriežky 10×10, lode ako ťahateľné tvary. */
+:root {
+  --cell: clamp(24px, min(8.4vw, 5.6vh), 40px);
+  --sea: #cfe9f5;
+  --paper: #fbf8ee;
+  --line: #5b7fa3;
+  --ship: #e6d7a8;
+  --shipline: #8a7440;
+}
+body { background: linear-gradient(180deg, #9fd6f2 0%, #d8effa 100%); }
+.hidden { display: none !important; }
+main { gap: 10px; }
+
+/* ---- lobby ---- */
+.lobby { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(94vw, 520px); }
+.intro { text-align: center; font-size: 1.05rem; color: #345; }
+.modes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.big-btn { font-size: 1.25rem; padding: 14px 20px; }
+.netbox { background: rgba(255,255,255,.8); border-radius: 16px; padding: 14px 18px; text-align: center; width: 100%; }
+.netmsg { font-size: 1.05rem; color: #234; min-height: 1.4em; }
+.neturls { font-size: .9rem; color: #567; margin-top: 4px; word-break: break-all; }
+.peercode { font-size: 2.4rem; font-weight: 800; letter-spacing: .2em; color: #1a4fb0; min-height: 1.2em; }
+.peersetup { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 8px; }
+.joinrow { display: flex; gap: 8px; }
+.joinrow input {
+  font-size: 1.4rem; width: 6em; text-align: center; letter-spacing: .15em;
+  border: 2px solid #9bc; border-radius: 10px; padding: 6px; font-family: inherit;
+}
+
+/* ---- hra ---- */
+.game { display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; width: 100%; }
+.status { font-size: 1.15rem; font-weight: 600; color: #234; text-align: center; min-height: 1.5em; }
+.status.mine { color: #1a7f37; }
+.boards { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.boardwrap { display: flex; flex-direction: column; align-items: flex-start; }
+.bt { font-weight: 800; color: #1a4fb0; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 4px calc(var(--cell) * .6); font-size: 1rem; }
+.cols { display: flex; margin-left: calc(var(--cell) * .6); }
+.cols span, .rows span {
+  width: var(--cell); height: var(--cell); display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--cell) * .38); font-weight: 700; color: #2b4a6b;
+}
+.cols span { height: calc(var(--cell) * .6); }
+.rows { display: flex; flex-direction: column; }
+.rows span { width: calc(var(--cell) * .6); }
+.rg { display: flex; }
+.board {
+  position: relative; width: calc(var(--cell) * 10); height: calc(var(--cell) * 10);
+  touch-action: none;
+}
+.grid { display: grid; grid-template-columns: repeat(10, var(--cell)); grid-template-rows: repeat(10, var(--cell)); }
+.cell { background: var(--paper); border: 1px solid var(--line); box-sizing: border-box; }
+.board.enemy .cell { cursor: crosshair; }
+.board.enemy.active .cell:not(.shot):hover { background: #fff3b0; }
+.board.enemy .cell.shot { cursor: default; }
+.ships, .marks { position: absolute; inset: 0; pointer-events: none; }
+.marks { z-index: 5; } /* nad loďami – zásah musí byť vidieť aj na vlastnej lodi */
+.ships .piece { pointer-events: auto; }
+
+/* lode */
+.piece {
+  position: absolute; left: calc(var(--x) * var(--cell)); top: calc(var(--y) * var(--cell));
+  width: calc(var(--w) * var(--cell)); height: calc(var(--h) * var(--cell));
+  touch-action: none; cursor: grab; z-index: 2;
+}
+.piece.drag { z-index: 50; cursor: grabbing; }
+.piece.locked { cursor: default; }
+.piece .pc {
+  position: absolute; left: calc(var(--dx) * var(--cell)); top: calc(var(--dy) * var(--cell));
+  width: var(--cell); height: var(--cell); box-sizing: border-box;
+  background: var(--ship); border: 2px solid var(--shipline); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center; font-size: calc(var(--cell) * .55);
+}
+.piece.bad .pc { background: #ffb3b3; border-color: #c33; }
+.piece.sunk .pc { background: #8c8c8c; border-color: #444; }
+.tray {
+  display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: flex-start;
+  width: min(96vw, 820px); min-height: calc(var(--cell) * 2 + 20px);
+  background: rgba(255,255,255,.55); border-radius: 16px; padding: 10px;
+}
+.tray .piece { position: relative; left: auto; top: auto; }
+.tray:empty::after { content: attr(data-empty); color: #789; align-self: center; }
+
+/* zásahy */
+.mark {
+  position: absolute; left: calc(var(--x) * var(--cell)); top: calc(var(--y) * var(--cell));
+  width: var(--cell); height: var(--cell); display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--cell) * .62); line-height: 1; pointer-events: none;
+}
+.mark.hit { animation: pop .3s ease-out; }
+.mark.miss { font-size: calc(var(--cell) * .5); opacity: .9; }
+.mark.miss::before { content: ""; width: 35%; height: 35%; border-radius: 50%; background: #3a8fd0; }
+.mark.hit::before { content: "💥"; }
+
+.placepanel { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.actions { display: flex; gap: 10px; }
+button:disabled { opacity: .5; cursor: default; }
+.overlay { position: fixed; }

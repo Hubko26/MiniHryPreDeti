@@ -13,6 +13,17 @@ python -m http.server 5173
 
 Potom otvor http://localhost:5173
 
+Hry po sieti (kategória Multiplayer) sa párujú **kódom miestnosti**: jeden
+hráč hru založí a dostane 4-miestny kód, druhý ho zadá. Z GitHub Pages to ide
+cez internet (PeerJS / WebRTC). Bez internetu spusti vlastný server – servíruje
+súbory a páruje hráčov podľa kódu v lokálnej sieti:
+
+```bash
+node server.mjs
+```
+
+Vypíše adresu v LAN (`http://<IP>:5173`), ktorú otvorí druhý hráč.
+
 ## Hry
 
 ### Logické
@@ -45,6 +56,12 @@ Potom otvor http://localhost:5173
 | 🎨 Pixel maľovanka | `pixel/` | Vyfarbovanie políčok podľa čísel, 12 obrázkov |
 | 🔷 Tangram | `tangram/` | 7 dielikov, ťahanie a otáčanie, 4 predlohy + voľná hra |
 
+### Multiplayer
+
+| Hra | Priečinok | Popis |
+|---|---|---|
+| ⚓ Lodičky | `lodicky/` | Lode ako ťahateľné tvary (10 lodí, 34 políčok), medzi loďami vždy voda; po sieti (kód miestnosti) alebo proti počítaču |
+
 ## Štruktúra
 
 ```
@@ -55,7 +72,11 @@ shared/
   names.js          názvy emoji v troch jazykoch (popisky pod obrázkami)
   maze-gen.js       generátor bludísk (Growing Tree, braiding, BFS)
   sprites.js        SVG kresby postavičky a smaragdu
+  net.js            hra pre dvoch po sieti cez kód miestnosti: LAN (WebSocket na
+                    server.mjs) alebo PeerJS – prevzaté zo Zvieracej arény
   common.css        spoločný vzhľad
+vendor/peerjs.min.js  WebRTC knižnica pre kód miestnosti
+server.mjs          lokálny server: statika + WebSocket relay (párovanie hráčov)
 <priečinok hry>/
   index.html
   game.js

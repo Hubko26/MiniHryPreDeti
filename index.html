@@ -48,6 +48,8 @@
     <div class="games" id="logic"></div>
     <h2 id="hCreative">Kreatívne</h2>
     <div class="games" id="creative"></div>
+    <h2 id="hMulti">Multiplayer</h2>
+    <div class="games" id="multiplayer"></div>
   </div>
 
   <script src="shared/i18n.js?v=a99f3957"></script>
@@ -120,6 +122,11 @@
           t: { sk: "Tangram", cs: "Tangram", en: "Tangram" },
           d: { sk: "Poskladaj obrázok zo 7 dielikov", cs: "Poskládej obrázek ze 7 dílků", en: "Build a picture from 7 pieces" } },
       ],
+      multiplayer: [
+        { href: "lodicky/", ico: "⚓",
+          t: { sk: "Lodičky", cs: "Lodičky", en: "Battleships" },
+          d: { sk: "Pre dvoch: po sieti alebo proti počítaču", cs: "Pro dva: po síti nebo proti počítači", en: "Two players: online or against the computer" } },
+      ],
     };
 
     const PAGE = {
@@ -127,12 +134,14 @@
       docTitle: { sk: "Hry pre deti", cs: "Hry pro děti", en: "Games for kids" },
       logic: { sk: "Logické", cs: "Logické", en: "Logic" },
       creative: { sk: "Kreatívne", cs: "Kreativní", en: "Creative" },
+      multiplayer: { sk: "Multiplayer", cs: "Multiplayer", en: "Multiplayer" },
     };
 
     document.title = t(PAGE.docTitle);
     document.getElementById("title").textContent = t(PAGE.title);
     document.getElementById("hLogic").textContent = t(PAGE.logic);
     document.getElementById("hCreative").textContent = t(PAGE.creative);
+    document.getElementById("hMulti").textContent = t(PAGE.multiplayer);
     document.getElementById("back").textContent = T("backToHub");
 
     for (const [section, list] of Object.entries(GAMES)) {

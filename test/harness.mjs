@@ -26,7 +26,9 @@ export function scriptsOf(gameDir) {
   const html = read(path.join(gameDir, "index.html"));
   return [...html.matchAll(/<script src="([^"]+)"><\/script>/g)]
     .map(m => m[1].split("?")[0])
-    .map(src => (src.startsWith("../") ? src.slice(3) : path.join(gameDir, src)));
+    .map(src => (src.startsWith("../") ? src.slice(3) : path.join(gameDir, src)))
+    // knižnice tretích strán (vendor/) potrebujú skutočný prehliadač – v testoch sa preskočia
+    .filter(src => !src.startsWith("vendor/"));
 }
 
 /**
@@ -85,7 +87,7 @@ export function seeded(seed) {
 // Zoznam všetkých hier (priečinky s index.html a game.js/maze.js).
 export function allGames() {
   return fs.readdirSync(ROOT, { withFileTypes: true })
-    .filter(d => d.isDirectory() && !d.name.startsWith(".") && !["shared", "test", "tools"].includes(d.name))
+    .filter(d => d.isDirectory() && !d.name.startsWith(".") && !["shared", "test", "tools", "vendor"].includes(d.name))
     .map(d => d.name)
     .filter(n => fs.existsSync(path.join(ROOT, n, "index.html")))
     .sort();
