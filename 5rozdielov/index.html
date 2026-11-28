@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Nájdi 5 rozdielov</title>
+  <link rel="stylesheet" href="../shared/common.css?v=0567bb24">
+  <link rel="stylesheet" href="style.css?v=31ba499d">
+</head>
+<body>
+  <header>
+    <h1 id="title">🕵️ Nájdi 5 rozdielov</h1>
+    <div class="controls">
+      <span id="diffLabel">Obtiažnosť:</span>
+      <div class="levels" id="levels">
+        <button data-level="1">1</button>
+        <button data-level="2">2</button>
+        <button data-level="3">3</button>
+      </div>
+      <button id="hint">💡</button>
+      <button id="next" class="primary">Ďalší obrázok</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="found" id="found" aria-live="polite"></div>
+    <div id="stage">
+      <div class="pics">
+        <div class="pic" data-side="a">
+          <img id="imgA" alt="" draggable="false">
+          <svg class="marks" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="pic" data-side="b">
+          <img id="imgB" alt="" draggable="false">
+          <svg class="marks" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+      <div id="win" class="overlay hidden">
+        <div class="win-box">
+          <div class="big" id="winTitle">🕵️ Výborne!</div>
+          <div id="winMsg">Našiel si všetkých 5 rozdielov!</div>
+          <button id="winNext" class="primary">Ďalší obrázok</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer><span id="footNote">Ťukni na miesto, kde sa obrázky líšia.</span> · <a href="../" id="backLink">← Hry</a></footer>
+
+  <script src="../shared/i18n.js?v=a99f3957"></script>
+  <script src="obrazky.js?v=d0a3f677"></script>
+  <script src="game.js?v=4db785ba"></script>
+</body>
+</html>

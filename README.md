@@ -42,6 +42,7 @@ Vypíše adresu v LAN (`http://<IP>:5173`), ktorú otvorí druhý hráč.
 | ⏳ Čo bolo prvé? | `pribeh/` | Zoraď obrázky príbehu podľa poradia |
 | 🧺 Rozdeľ do skupín | `kose/` | Drag & drop do dvoch košíkov |
 | 🔎 Nájdi rozdiel | `rozdiel/` | Mriežka rovnakých obrázkov, jeden je iný |
+| 🕵️ Nájdi 5 rozdielov | `5rozdielov/` | 36 predgenerovaných dvojíc SVG obrázkov (5 tém, 3 obtiažnosti), ťuknutím označ rozdiel; 💡 ukáže jeden. Nové obrázky: `node tools/gen-rozdiely.mjs` |
 | 👀 Čo sa zmenilo? | `zmena/` | Zapamätaj si rad, niečo sa vymení alebo zmizne |
 | 🌑 Tiene | `tiene/` | Ktorá silueta patrí k obrázku |
 | 🔢 Koľko je? | `pocitaj/` | Počítanie a porovnávanie množstva |
