@@ -21,9 +21,9 @@ const L = {
   moves: { sk: "Ťahy:", cs: "Tahy:", en: "Moves:" },
   nextMaze: { sk: "Ďalšie bludisko", cs: "Další bludiště", en: "Next maze" },
   footNote: {
-    sk: "Šípka pošle veveričku až na najbližšiu križovatku. Krúžky ukazujú, kam ktorá šípka vedie.",
-    cs: "Šipka pošle veverku až na nejbližší křižovatku. Kroužky ukazují, kam která šipka vede.",
-    en: "An arrow sends the squirrel all the way to the next junction. The circles show where each arrow leads.",
+    sk: "Potiahni veveričku prstom k žaluďu. Alebo šípky: pošlú ju až na najbližšiu križovatku.",
+    cs: "Táhni veverku prstem k žaludu. Nebo šipky: pošlou ji až na nejbližší křižovatku.",
+    en: "Drag the squirrel to the acorn with your finger. Or use the arrows: they send it to the next junction.",
   },
   up: { sk: "Hore", cs: "Nahoru", en: "Up" },
   down: { sk: "Dole", cs: "Dolů", en: "Down" },
@@ -308,7 +308,7 @@ function updateHints() {
   dpadBtns.forEach(b => b.classList.toggle("off", !keyMap[b.dataset.dir]));
   const g = document.getElementById("hints");
   g.innerHTML = "";
-  if (finished || animating) return;
+  if (finished || animating || dragging) return;
   const [cx, cy] = center(player);
   const rr = Math.max(6, Math.min(14, rw * 0.25));
   for (const [exit, key] of keyHint) {
@@ -320,7 +320,7 @@ function updateHints() {
     h.dataset.dir = key;
     h.appendChild(el("circle", { r: rr.toFixed(1) }));
     h.appendChild(el("text", { "font-size": (rr * 1.05).toFixed(1) }, GLYPH[key]));
-    h.addEventListener("pointerdown", e => { e.preventDefault(); move(key); });
+    h.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); move(key); });
     g.appendChild(h);
   }
 }
@@ -374,10 +374,14 @@ function move(dir) {
   if (finished) return;
   const next = keyMap[dir];
   if (!next) { bump(); return; }
-  const from = player;
-  const path = slide(from, next);
-  player = path[path.length - 1];
   moves++;
+  walk(slide(player, next));
+}
+
+// Presunie veveričku po ceste (zoznam buniek bez aktuálnej) a zanimuje to.
+function walk(path) {
+  const from = player;
+  player = path[path.length - 1];
   if (player === maze.goal) {
     finished = true;
     movesEl.textContent = moves;
@@ -393,6 +397,64 @@ function bump() {
   const s = document.getElementById("squirrel");
   s.animate([{ opacity: 1 }, { opacity: 0.4 }, { opacity: 1 }], { duration: 150 });
 }
+
+// ---------- Ťahanie prstom ----------
+// Veverička ide za prstom bunku po bunke, len cez otvorené chodby.
+// Jedno potiahnutie (od dotyku po pustenie) = jeden ťah.
+let dragging = false, dragMoved = false;
+
+// Súradnice udalosti prepočítané do viewBoxu SVG.
+function svgPoint(e) {
+  const r = svg.getBoundingClientRect();
+  return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * W / r.height];
+}
+
+// Bunky, ktorými veverička prejde smerom k bodu (px, py): v každom kroku
+// sused, ktorý je k prstu najbližšie, ak je bližšie než aktuálna bunka.
+function stepsToward(px, py) {
+  const path = [];
+  let cur = player;
+  const d = c => { const [x, y] = center(c); return Math.hypot(px - x, py - y); };
+  for (let i = 0; i < maze.cells.length && cur !== maze.goal; i++) {
+    const here = d(cur);
+    if (here < rw * 0.5) break;
+    let best = null, bestD = here - rw * 0.15;
+    for (const nb of cur.links) { const dn = d(nb); if (dn < bestD) { bestD = dn; best = nb; } }
+    if (!best) break;
+    path.push(best);
+    cur = best;
+  }
+  return path;
+}
+
+function dragTo(px, py) {
+  if (!dragging || finished) return;
+  const path = stepsToward(px, py);
+  if (!path.length) return;
+  if (!dragMoved) { dragMoved = true; moves++; }
+  walk(path);
+}
+
+svg.addEventListener("pointerdown", e => {
+  if (finished) return;
+  const [px, py] = svgPoint(e);
+  const [cx, cy] = center(player);
+  // Ťahanie začne len dotykom blízko veveričky, nie hocikde v bludisku.
+  if (Math.hypot(px - cx, py - cy) > Math.max(rw * 1.3, 36)) return;
+  dragging = true;
+  dragMoved = false;
+  svg.setPointerCapture?.(e.pointerId);
+  e.preventDefault();
+  updateHints();
+});
+svg.addEventListener("pointermove", e => { if (dragging) dragTo(...svgPoint(e)); });
+function endDrag() {
+  if (!dragging) return;
+  dragging = false;
+  if (!animating) updateHints();
+}
+svg.addEventListener("pointerup", endDrag);
+svg.addEventListener("pointercancel", endDrag);
 
 // ---------- UI ----------
 const KEYS = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };

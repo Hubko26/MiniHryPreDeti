@@ -145,6 +145,67 @@ test("dosiahnutie žaluďa: finished, počet ťahov, #win; potom sa nedá hýba�
   }
 });
 
+// Pointer udalosť na SVG v súradniciach viewBoxu (mock DOM: SVG má 100×100 px).
+function pointer(ctx, type, x, y) {
+  const svg = ctx.document.getElementById("maze");
+  const k = 100 / ctx.W;
+  svg.dispatchEvent({ type, clientX: x * k, clientY: y * k, pointerId: 1, bubbles: false, preventDefault() {} });
+}
+
+// Bunková cesta zo štartu do cieľa (BFS po otvorených chodbách).
+function cellPath(ctx) {
+  const prev = new Map([[ctx.maze.start, null]]);
+  const q = [ctx.maze.start];
+  while (q.length) {
+    const c = q.shift();
+    for (const nb of c.links) if (!prev.has(nb)) { prev.set(nb, c); q.push(nb); }
+  }
+  const out = [];
+  for (let c = ctx.maze.goal; c !== ctx.maze.start; c = prev.get(c)) out.unshift(c);
+  return out;
+}
+
+test("ťahanie prstom: veverička ide za prstom po chodbách až k žaluďu, jedno potiahnutie = jeden ťah", async () => {
+  for (const lv of [1, 3, 5]) {
+    const ctx = load(lv, lv + 70);
+    pointer(ctx, "pointerdown", ...ctx.center(ctx.player));
+    assert.equal(ctx.dragging, true);
+    for (const c of cellPath(ctx)) pointer(ctx, "pointermove", ...ctx.center(c));
+    pointer(ctx, "pointerup", 0, 0);
+    assert.equal(ctx.player, ctx.maze.goal, `L${lv}: nedošla do cieľa`);
+    assert.equal(ctx.finished, true);
+    assert.equal(ctx.moves, 1);
+    for (let i = 0; i < 100 && ctx.animating; i++) await sleep(50);
+    assert.ok(!ctx.document.getElementById("win").classList.contains("hidden"));
+  }
+});
+
+test("ťahanie prstom: dotyk ďaleko od veveričky nič nerobí, pustenie ukončí ťahanie", () => {
+  const ctx = load(4, 9);
+  // dotyk v strede bludiska (ďaleko od štartu na okraji)
+  pointer(ctx, "pointerdown", ctx.W / 2, ctx.W / 2);
+  assert.equal(ctx.dragging, false);
+  pointer(ctx, "pointermove", ctx.W / 2, ctx.W / 2);
+  assert.equal(ctx.player, ctx.maze.start);
+  assert.equal(ctx.moves, 0);
+  pointer(ctx, "pointerdown", ...ctx.center(ctx.player));
+  pointer(ctx, "pointerup", 0, 0);
+  assert.equal(ctx.dragging, false);
+  pointer(ctx, "pointermove", ctx.W / 2, ctx.W / 2);
+  assert.equal(ctx.player, ctx.maze.start);
+});
+
+test("ťahanie prstom: stepsToward ide len cez prepojené bunky", () => {
+  const ctx = load(5, 12);
+  const rnd = seeded(8);
+  for (let i = 0; i < 200; i++) {
+    const path = ctx.stepsToward(rnd() * ctx.W, rnd() * ctx.W);
+    let a = ctx.player;
+    for (const c of path) { assert.ok(a.links.has(c), "prešla cez stenu"); a = c; }
+    if (path.length && path[path.length - 1] !== ctx.maze.goal) ctx.player = path[path.length - 1];
+  }
+});
+
 test("ovládanie: klávesy a dpad volajú move()", () => {
   const ctx = load(2, 6);
   const key = Object.keys(ctx.keyMap)[0];

@@ -31,7 +31,7 @@ Vypíše adresu v LAN (`http://<IP>:5173`), ktorú otvorí druhý hráč.
 | Hra | Priečinok | Popis |
 |---|---|---|
 | 🌀 Bludisko | `bludisko/` | Generátor bludísk (Growing Tree + slučky), 5 obtiažností, ovládanie šípkami |
-| 🐿️ Kruhové bludisko | `kruhove-bludisko/` | Sústredné kruhy, žaluď v strede; šípka pošle veveričku až na najbližšiu križovatku, krúžky ukazujú, kam ktorá šípka vedie |
+| 🐿️ Kruhové bludisko | `kruhove-bludisko/` | Sústredné kruhy, žaluď v strede; veveričku ťaháš prstom po chodbách, alebo šípka pošle veveričku až na najbližšiu križovatku, krúžky ukazujú, kam ktorá šípka vedie |
 | 🤖 Naprogramuj panáčika | `programovanie/` | Dieťa naskladá príkazy dopredu, panáčik ich vykoná – prvý krok k algoritmom |
 | 🔍 Čo nepatrí? | `nepatri/` | Tri obrázky z jednej kategórie, jeden z inej |
 | 🔁 Doplň vzor | `vzor/` | AB, AAB, ABC… čo nasleduje v rade |
