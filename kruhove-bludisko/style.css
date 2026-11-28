@@ -1,0 +1,42 @@
+#mazeWrap {
+  position: relative;
+  width: min(92vw, 70vh, 640px);
+  aspect-ratio: 1 / 1;
+}
+#maze {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  display: block;
+}
+#maze .disc { fill: #fffbe6; stroke: #e8dcb0; stroke-width: 3; }
+#maze .core { fill: #fff4d6; }
+#maze .walls {
+  fill: none;
+  stroke: #3b2a1a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#maze .emoji {
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+#maze .hint { cursor: pointer; }
+#maze .hint circle { fill: #ffd33d; stroke: #b07a00; stroke-width: 1.5; opacity: .9; }
+#maze .hint text {
+  fill: #5a3a00;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+#win { border-radius: 50%; }
+
+.dpad { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dpad .row { display: flex; gap: 6px; }
+.dpad button {
+  width: 64px; height: 64px;
+  font-size: 1.6rem;
+  border-radius: 14px;
+}
+.dpad button.off { opacity: .35; }

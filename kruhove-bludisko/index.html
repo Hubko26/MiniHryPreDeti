@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Kruhové bludisko</title>
+  <link rel="stylesheet" href="../shared/common.css?v=0567bb24">
+  <link rel="stylesheet" href="style.css?v=00aac8e5">
+</head>
+<body>
+  <header>
+    <h1 id="title">🌰 Veverička hľadá žaluď</h1>
+    <div class="controls">
+      <span id="diffLabel">Obtiažnosť:</span>
+      <div class="levels" id="levels">
+        <button data-level="1">1</button>
+        <button data-level="2">2</button>
+        <button data-level="3">3</button>
+        <button data-level="4">4</button>
+        <button data-level="5">5</button>
+      </div>
+      <button id="newMaze" class="primary">Nové bludisko</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="mazeWrap">
+      <svg id="maze" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="win" class="overlay hidden">
+        <div class="win-box">
+          <div class="big" id="winTitle">🌰 Výborne!</div>
+          <div id="winMsg">Veverička našla žaluď!</div>
+          <div class="stats"><span id="movesLabel">Ťahy:</span> <span id="moves">0</span></div>
+          <button id="winNext" class="primary">Ďalšie bludisko</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dpad">
+      <button data-dir="up" aria-label="Hore">▲</button>
+      <div class="row">
+        <button data-dir="left" aria-label="Doľava">◀</button>
+        <button data-dir="down" aria-label="Dole">▼</button>
+        <button data-dir="right" aria-label="Doprava">▶</button>
+      </div>
+    </div>
+  </main>
+
+  <footer><span id="footNote">Šípka pošle veveričku až na najbližšiu križovatku.</span> · <a href="../" id="backLink">← Hry</a></footer>
+
+  <script src="../shared/i18n.js?v=a99f3957"></script>
+  <script src="game.js?v=e62f73b0"></script>
+</body>
+</html>
